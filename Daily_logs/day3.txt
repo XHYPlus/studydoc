@@ -1,0 +1,171 @@
+Day 03 - 2026-12-09
+
+上午 · RISC-V Linux QEMU
+- [x] P0 理解 satp 寄存器的 MODE、ASID、PPN 字段
+- [x] P0 了解 Sv39 的虚拟地址结构及三级页表
+- [x] P0 定位 head.S 中开启 MMU 的相关代码
+- [x] P0 通过 GDB 观察 satp 与 PC 在地址空间切换前后的变化
+- [ ] P1 阅读 setup_vm() 的主要逻辑
+- [ ] P1 绘制当前平台的启动流程图
+
+下午 · IgH EtherCAT
+- [x] P0 重新阅读昨天捕获的 ecrt_master_send() 调用树
+- [x] P0 结合源码理解主要下层函数的职责
+- [x] P0 理解 ec_master_t、ec_datagram_t、ec_device_t 的基本关系
+- [ ] P0 梳理发送路径中的数据流向
+- [x] P1 结合源码分析 ecrt_master_receive() 调用树
+- [ ] P1 定位 IgH 与网卡驱动的接口
+
+下班前 · 技术复盘
+- [x] P0 记录 MMU 开启前后的寄存器与地址变化
+- [x] P0 绘制 IgH 报文发送的简易调用关系图
+- [ ] P0 记录尚未理解的技术问题
+- [ ] P1 让 Codex 更新技术学习日志
+
+从下午开始记录：
+对于用户态的ecrt*函数，本质也是通过ioctl调用内核的ecrt*函数实现。
+输入指令：
+cd /sys/kernel/debug/tracing
+echo 0 > tracing_on
+echo > trace
+echo function_graph > current_tracer
+echo ':mod:ec_master' > set_ftrace_filter
+echo ecrt_master_send > set_graph_function
+echo 4 > max_graph_depth
+echo 1 > tracing_on
+ethercat master
+echo 0 > tracing_on
+head -n 100 trace
+返回：
+# tracer: function_graph
+#
+# CPU  DURATION                  FUNCTION CALLS
+# |     |   |                     |   |   |   |
+ 0)   1.750 us    |      ec_device_tx_data [ec_master]();
+ 0)               |      ec_device_send [ec_master]() {
+ 0)   5.250 us    |        ec_debug_send [ec_master]();
+ 0)   7.875 us    |      }
+ 0) + 11.667 us   |    } /* ec_master_send_datagrams [ec_master] */
+ 0) + 15.750 us   |  } /* ecrt_master_send [ec_master] */
+ 0)               |  ecrt_master_send [ec_master]() {
+ 0)   0.875 us    |    ec_master_inject_external_datagrams [ec_master]();
+ 0)               |    ec_master_send_datagrams [ec_master]() {
+ 0)   0.875 us    |      ec_device_tx_data [ec_master]();
+ 0)               |      ec_device_send [ec_master]() {
+ 0)   5.250 us    |        ec_debug_send [ec_master]();
+ 0)   7.875 us    |      }
+ 0) + 10.500 us   |    }
+ 0) + 14.292 us   |  }
+输入指令：（追加ec_igb）
+echo ':mod:ec_igb' >> set_ftrace_filter
+再次测试：(多出了 igb驱动，通过回调执行)
+ 0)               |  ecrt_master_send [ec_master]() {
+ 0)   0.875 us    |    ec_master_inject_external_datagrams [ec_master]();
+ 0)               |    ec_master_send_datagrams [ec_master]() {
+ 0)   0.583 us    |      ec_device_tx_data [ec_master]();
+ 0)               |      ec_device_send [ec_master]() {
+ 0)               |        igb_xmit_frame [ec_igb]() {
+ 0)   1.459 us    |          igb_xmit_frame_ring [ec_igb]();
+ 0)   3.209 us    |        }
+ 0)   5.250 us    |        ec_debug_send [ec_master]();
+ 0) + 10.500 us   |      }
+ 0) + 13.416 us   |    }
+ 0) + 17.209 us   |  }
+
+ec_debug_send用于发送给调试网口，耗时较久，可关闭
+
+一个EtherCAT帧是如何组成的？
+master.c ec_master_send_datagrams line1060
+ 	    // EtherCAT datagram header
+ 	    //8 bit cmd
+            EC_WRITE_U8(cur_data, datagram->type);
+            //8 bit idx
+            EC_WRITE_U8(cur_data + 1, datagram->index);
+            //32 bit address
+            memcpy(cur_data + 2, datagram->address, EC_ADDR_LEN);
+            //16 bits ken+R+C+M
+            EC_WRITE_U16(cur_data + 6, datagram->data_size & 0x7FF);
+            //16 bits IRQ
+            EC_WRITE_U16(cur_data + 8, 0x0000);
+            follows_word = cur_data + 6;
+            cur_data += EC_DATAGRAM_HEADER_SIZE;
+
+            // EtherCAT datagram data
+            memcpy(cur_data, datagram->data, datagram->data_size);
+            cur_data += datagram->data_size;
+
+            // EtherCAT datagram footer
+            //16 bits WKC
+            EC_WRITE_U16(cur_data, 0x0000); // reset working counter
+            cur_data += EC_DATAGRAM_FOOTER_SIZE;
+
+	    // EtherCAT frame header
+	    EC_WRITE_U16(frame_data, ((cur_data - frame_data
+                        - EC_FRAME_HEADER_SIZE) & 0x7FF) | 0x1000);
+datagram的数据从哪里来？
+line 1027
+  // fill current frame with datagrams
+   list_for_each_entry(datagram, &master->datagram_queue, queue) 
+  通过链表赋值，ist_for_each_entry() 每循环一次，就把队列里下一个报文对象的地址赋给 datagram.而在之前的ec_master_queue_datagram()已经准备好队列。
+  
+ecrt_master_receive()
+必须周期性调用以接收报文
+会调用ec_device_poll()->ec_poll(),作用：
+1.调用 igb_clean_txirq()回收上一次发包的TX DMA 描述符
+2.调 igb_clean_rx_irq()：把 RX DMA 环里已经飞回来的帧捞出来
+3.每隔 2 * HZ 顺手触发一次 ec_watchdog_kicker
+经过ec_poll和igb驱动之后，ec_master_receive_datagrams被调用，把接收的帧返还给master的datagram。
+
+trace  ecrt_master_receive的结果：
+ 0)               |  ecrt_master_receive [ec_master]() {
+ 0)               |    ec_device_poll [ec_master]() {
+ 0)               |      ec_poll [ec_igb]() {
+ 0)   1.458 us    |        igb_clean_tx_irq [ec_igb]();
+ 0)               |        igb_clean_rx_irq [ec_igb]() {
+ 0)               |          ecdev_receive [ec_master]() {
+ 0)   7.000 us    |            ec_debug_send [ec_master]();
+ 0)   0.875 us    |            ec_master_receive_datagrams [ec_master]();
+ 0) + 10.500 us   |          }
+ 0)   0.875 us    |          igb_alloc_rx_buffers [ec_igb]();
+ 0) + 14.875 us   |        }
+ 0)   0.583 us    |        igb_clean_tx_irq [ec_igb]();
+ 0)   0.875 us    |        igb_clean_rx_irq [ec_igb]();
+ 0)   0.875 us    |        igb_clean_tx_irq [ec_igb]();
+ 0)   0.875 us    |        igb_clean_rx_irq [ec_igb]();
+ 0)   0.875 us    |        igb_clean_tx_irq [ec_igb]();
+ 0)   0.584 us    |        igb_clean_rx_irq [ec_igb]();
+ 0) + 26.833 us   |      }
+ 0) + 28.291 us   |    }
+ 0) + 30.625 us   |  }
+
+
+
+
+
+ec_master_t:最重要的结构体！
+
+此结构体包含：
+	1.IO设备/网卡设备
+	• cdev / class_device：对应 /dev/EtherCAT0
+      		字符设备，用户态全靠它走进内核；
+      	• devices[] / macs[]：绑定的 EtherCAT
+      		主/备网卡设备（ec_device_t），所有底层收发都从这走。
+      	2.总线拓扑/应用配置
+      	• slaves、slave_count：总线上实际扫描到的所有从站；
+      	• configs：应用层通过 ecrt_master_slave_config
+      			配下来的从站期望配置；
+      	• domains：所有过程数据域（PDO 映射所在的内存块）。
+      	3.主站状态/线程
+      	• phase（ORPHANED / IDLE /OP）、active、fsm、fsm_datagram、thread（指向 EtherCAT-			 IDLE /EtherCAT-OP 内核线程）。
+      	4.数据包队列调度
+      	• datagram_queue &datagram_index：所有发出去还没回来的报文都在这排队等配对；
+        • ext_datagram_queue & ext_datagram_ring：SDO、FoE、ethercat
+      		工具发来的外部非周期报文先在这候车。
+      	5.DC分布时钟
+      	•app_time、dc_ref_clock、ref_sync_datagram、sync_datagram、sync_mon_datagram 全归它
+      	6.其他：并发锁、回调等
+      	• io_mutex、发收回调函数指针 send_cb /receive_cb、debug_level、以及
+     	 stats（超时数、坏帧数、未匹配数等）
+     	 
+ 
+	
