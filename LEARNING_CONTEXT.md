@@ -13,7 +13,7 @@ AI 已降低知识检索和代码生成成本；学习重点不是背诵 API、�
 - 启动链：BootROM → freeloader → OpenSBI → U-Boot → Linux → BusyBox init。固件包 freeloader.elf 与 SD 镜像 disk.img 分离。
 - QEMU 可研究启动、MMU、SMP、调度、中断、设备树、UART、SPI、MTD；当前 guest 无可用 Ethernet NIC。TCG 时序不能替代真机性能验证。
 - RK3568 + IgH EtherCAT：真实硬件实验线，已搭建主站并开展实时优化及 ftrace 分析；具体优化措施以实验记录为准。现阶段暂缓继续研究 IgH，保留环境与已有成果，待 QEMU 内核机制研究达到一定深度后按需恢复。
-- SOEM：ESC 自动化验证工程的通信基础，服务于实际工作；不再重复安排基础协议或 SOEM 入门学习。
+- RK3568 + SOEM：ESC 自动化验证工程的通信基础，服务于实际工作；不再重复安排基础协议或 SOEM 入门学习。
 
 ## 已有进度
 - Nuclei BSP 原有 LAB1–9 已完成，定位为环境熟悉，不作为后续学习主线。
