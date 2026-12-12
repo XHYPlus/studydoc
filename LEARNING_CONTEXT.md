@@ -8,6 +8,12 @@
 
 AI 已降低知识检索和代码生成成本；学习重点不是背诵 API、寄存器字段或函数名，而是理解设计、机制之间的联系、运行时因果与工程诊断。
 
+## Day 05 后的规划调整（2026-12-12）
+- 面向芯片原厂 Linux BSP 与 SoC 平台软件研发。Linux 仍是学习主线，SOEM ESC Bench 是工作实践，AI 工程化训练贯穿开发与复盘。IgH 继续暂停。
+- 先完成一次任务切换实验，再提前研究启动链与独立构建。Linux Bring-up 是启动模型的工程目标。真实平台的硬件配置、交付时间和分工仍待确认。
+- 每日清单优先写一个可验证的机制问题。涉及架构差异时补一项 ARM64 对照，复盘时区分通用机制、RISC-V 实现和迁移时需要重验的假设。
+- RTL 阅读只用于辅助固件验证，先试学一周。RK3568 端侧推理保留为兴趣实验。具体安排见[学习路线](LEARNING_ROADMAP.md)，不新增每日打卡要求。
+
 ## 实验环境
 - Nuclei Linux SDK：evalsoc / UX900FD / RV64IMAFDC，QEMU TCG，文档记录 8 hart、2 GiB、Linux 6.6.129+、Buildroot、Sv57。实际配置以当次运行结果为准。
 - 启动链：BootROM → freeloader → OpenSBI → U-Boot → Linux → BusyBox init。固件包 freeloader.elf 与 SD 镜像 disk.img 分离。
