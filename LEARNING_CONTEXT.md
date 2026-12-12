@@ -1,6 +1,6 @@
 # 学习上下文 / Learning Context
 
-更新：2026-12-10（Day 04 结束）
+更新：2026-12-12（已复盘 Day 05）
 
 ## 背景与目标
 具备 MCU 固件、SPI/I2C/CAN、SoC SDK 与 FPGA 原型验证基础。未来约 12–16 周重点建立 Linux 内核与驱动机制的系统性认知，并形成可迁移的 BSP、系统验证和故障定位能力。
@@ -21,7 +21,13 @@ AI 已降低知识检索和代码生成成本；学习重点不是背诵 API、�
 - Day 02：启动脚本、内核入口与寄存器、head.S 到 start_kernel；对比 function/function_graph 与两类过滤器。
 - Day 03：理解 satp 与分页；GDB 验证 MMU 开启后从物理入口切换到虚拟地址，实测 Sv57；观察 IgH 收发调用链、datagram_queue 与数据报结构。无需重复 MMU 开启实验。
 - Day 04：阅读 head.S，梳理 start_kernel 初始化阶段、rest_init 与 PID 0/1/2；调度器和驱动模型仍待深入，尚未完成 PID 1 用户态转换实验。原定 IgH Datagram 任务暂停，不要求补做。
-- Day 05（2026-12-11）计划：上午结束启动模型的主要学习，转入执行模型（PID 1、task_struct、任务状态、调度和 CPU 亲和性）；下午搭建 SOEM CLI 与 ESC 自动化测试工程模块，验证最小测试闭环。实际完成情况以日志为准。
+- [Day 05](Daily_logs/day5.md)（2026-12-11）已梳理 PID 1 的用户态启动路径。GDB 在 start_kernel 验证 `$tp == &init_task` 且 pid/tgid 均为 0。通过 ps 和 /proc 区分 init 与 kthreadd，初步理解 task_struct、调度状态与亲和性。
+- 已读到 PID 1 的 Cpus_allowed_list 为 0-7。当前镜像缺少 taskset，修改亲和性与观察实际切换仍待验证。下一步进入执行模型实验。
+- RK3568 上的 ec_bench 使用 SOEM 2.0.1、CMake 3.27.9 和 aarch64-none-linux-gnu-gcc 10.3.1。日志记录了交互式 open/scan/close、从站能力读取和预期数量不匹配时的 FAIL 输出。用例注册、独立寄存器读取和批量执行的完整行为仍需结合工程核对。
+
+## ESC Bench 当前约束
+- 目标是单条指令执行一项或多项测试，保留交互式调试。未来可能移植裸机，测试逻辑应能脱离 Linux CLI 运行。
+- 已限制 Codex 每轮只增加一个功能，当前重点是人工可读性、模块边界和状态隔离。先审查现有扫描路径，再决定是否增加接口。
 
 ## 学习原则
 1. 以核心机制问题组织学习，而非以 LAB 数量或源码行数衡量进度。
@@ -33,9 +39,11 @@ AI 已降低知识检索和代码生成成本；学习重点不是背诵 API、�
 
 ## 协作与恢复上下文
 - [LEARNING_ROADMAP.md](LEARNING_ROADMAP.md)：六大认知模型与阶段规划。
+- [AI_ENGINEERING.md](AI_ENGINEERING.md)：Codex 协作、可读性审查和回归方法。
+- [PARKING_LOT.md](PARKING_LOT.md)：待验证问题及恢复条件。
 - [Daily_logs/](Daily_logs/)：每日真实进度、证据、疑问与结论。
 - [Linux_QEMU/](Linux_QEMU/)：平台、启动、调试与内存机制参考资料。
 - [Igh_EtherCAT/](Igh_EtherCAT/)：IgH 工程资料。
 - 本地 Codex 协助实验与技术记录；ChatGPT 协助学习路线、机制分析与复盘。
-- 新会话先读取本文件、路线图和最新日志，再制定下一日任务；不要把计划误当成已完成事项。
+- 新会话先读取本文件、路线图、AI 工程方法、问题池及最近三份日志，再制定下一日任务；不要把计划误当成已完成事项。
 - 本仓库公开，仅记录适合公开的技术信息，不提交公司机密、凭据或私人聊天。
