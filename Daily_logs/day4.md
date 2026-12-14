@@ -268,4 +268,7 @@ PID1：kernel_init->/sbin/init
  用户态:变为/sbin/init
  PDI2:kthreadd
  只有内核态：当驱动、队列、内存回收需要创建内核线程时，由kthreadd进行fork/clone
+ 
+#下午
+在RK3568搭建SOEM主站，测试连通
 
