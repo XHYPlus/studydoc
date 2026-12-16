@@ -69,6 +69,8 @@ arch/arm64/kernel/entry.S	ARM64 对照
 ###1.2 熟悉vivado窗口
 Sources、Hierarchy、IP Sources、Constraints、Design Runs 等界面
 详细描述见文档。
+
+part2.已经基于cmdline在RK3568上搭建测试平台，根据beckoff官方手册2.3.1实现发送指定Ethercat帧的功能。
 #下午：
 ##1.1创建一个普通测试任务
 已由agy创建，核心代码：（arg1&2是传递给worker_fn的参数）
