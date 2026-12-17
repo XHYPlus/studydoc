@@ -1,0 +1,360 @@
+[Switching to Thread 2.4]
+
+Thread 4 hit Breakpoint 1, __switch_to () at /home/k/SOC_SDK/nuclei-linux-sdk/linux/arch/riscv/kernel/entry.S:242
+242		li    a4,  TASK_THREAD_RA
+(gdb) display/i $pc
+1: x/i $pc
+=> 0xffffffff80562030 <__switch_to>:	lui	a4,0x1
+(gdb) display/x $tp
+2: /x $tp = 0xffffffff80e0bdc0
+(gdb) display/x $sp
+3: /x $sp = 0xffffffff80e03a90
+(gdb) display/x $s0
+4: /x $s0 = 0xffffffff80e03b20
+(gdb) display/x $ra
+5: /x $ra = 0xffffffff8055ad78
+(gdb) si
+0xffffffff80562032	242		li    a4,  TASK_THREAD_RA
+1: x/i $pc
+=> 0xffffffff80562032 <__switch_to+2>:	addiw	a4,a4,-1896
+2: /x $tp = 0xffffffff80e0bdc0
+3: /x $sp = 0xffffffff80e03a90
+4: /x $s0 = 0xffffffff80e03b20
+5: /x $ra = 0xffffffff8055ad78
+(gdb) si
+243		add   a3, a0, a4
+1: x/i $pc
+=> 0xffffffff80562036 <__switch_to+6>:	add	a3,a0,a4
+2: /x $tp = 0xffffffff80e0bdc0
+3: /x $sp = 0xffffffff80e03a90
+4: /x $s0 = 0xffffffff80e03b20
+5: /x $ra = 0xffffffff8055ad78
+(gdb) si
+244		add   a4, a1, a4
+1: x/i $pc
+=> 0xffffffff8056203a <__switch_to+10>:	add	a4,a4,a1
+2: /x $tp = 0xffffffff80e0bdc0
+3: /x $sp = 0xffffffff80e03a90
+4: /x $s0 = 0xffffffff80e03b20
+5: /x $ra = 0xffffffff8055ad78
+(gdb) si
+245		REG_S ra,  TASK_THREAD_RA_RA(a3)
+1: x/i $pc
+=> 0xffffffff8056203c <__switch_to+12>:	sd	ra,0(a3)
+2: /x $tp = 0xffffffff80e0bdc0
+3: /x $sp = 0xffffffff80e03a90
+4: /x $s0 = 0xffffffff80e03b20
+5: /x $ra = 0xffffffff8055ad78
+(gdb) si
+246		REG_S sp,  TASK_THREAD_SP_RA(a3)
+1: x/i $pc
+=> 0xffffffff80562040 <__switch_to+16>:	sd	sp,8(a3)
+2: /x $tp = 0xffffffff80e0bdc0
+3: /x $sp = 0xffffffff80e03a90
+4: /x $s0 = 0xffffffff80e03b20
+5: /x $ra = 0xffffffff8055ad78
+(gdb) si
+247		REG_S s0,  TASK_THREAD_S0_RA(a3)
+1: x/i $pc
+=> 0xffffffff80562044 <__switch_to+20>:	sd	s0,16(a3)
+2: /x $tp = 0xffffffff80e0bdc0
+3: /x $sp = 0xffffffff80e03a90
+4: /x $s0 = 0xffffffff80e03b20
+5: /x $ra = 0xffffffff8055ad78
+(gdb) si
+248		REG_S s1,  TASK_THREAD_S1_RA(a3)
+1: x/i $pc
+=> 0xffffffff80562046 <__switch_to+22>:	sd	s1,24(a3)
+2: /x $tp = 0xffffffff80e0bdc0
+3: /x $sp = 0xffffffff80e03a90
+4: /x $s0 = 0xffffffff80e03b20
+5: /x $ra = 0xffffffff8055ad78
+(gdb) si
+249		REG_S s2,  TASK_THREAD_S2_RA(a3)
+1: x/i $pc
+=> 0xffffffff80562048 <__switch_to+24>:	sd	s2,32(a3)
+2: /x $tp = 0xffffffff80e0bdc0
+3: /x $sp = 0xffffffff80e03a90
+4: /x $s0 = 0xffffffff80e03b20
+5: /x $ra = 0xffffffff8055ad78
+(gdb) si
+250		REG_S s3,  TASK_THREAD_S3_RA(a3)
+1: x/i $pc
+=> 0xffffffff8056204c <__switch_to+28>:	sd	s3,40(a3)
+2: /x $tp = 0xffffffff80e0bdc0
+3: /x $sp = 0xffffffff80e03a90
+4: /x $s0 = 0xffffffff80e03b20
+5: /x $ra = 0xffffffff8055ad78
+(gdb) si
+251		REG_S s4,  TASK_THREAD_S4_RA(a3)
+1: x/i $pc
+=> 0xffffffff80562050 <__switch_to+32>:	sd	s4,48(a3)
+2: /x $tp = 0xffffffff80e0bdc0
+3: /x $sp = 0xffffffff80e03a90
+4: /x $s0 = 0xffffffff80e03b20
+5: /x $ra = 0xffffffff8055ad78
+(gdb) si
+252		REG_S s5,  TASK_THREAD_S5_RA(a3)
+1: x/i $pc
+=> 0xffffffff80562054 <__switch_to+36>:	sd	s5,56(a3)
+2: /x $tp = 0xffffffff80e0bdc0
+3: /x $sp = 0xffffffff80e03a90
+4: /x $s0 = 0xffffffff80e03b20
+5: /x $ra = 0xffffffff8055ad78
+(gdb) si
+253		REG_S s6,  TASK_THREAD_S6_RA(a3)
+1: x/i $pc
+=> 0xffffffff80562058 <__switch_to+40>:	sd	s6,64(a3)
+2: /x $tp = 0xffffffff80e0bdc0
+3: /x $sp = 0xffffffff80e03a90
+4: /x $s0 = 0xffffffff80e03b20
+5: /x $ra = 0xffffffff8055ad78
+(gdb) si
+254		REG_S s7,  TASK_THREAD_S7_RA(a3)
+1: x/i $pc
+=> 0xffffffff8056205c <__switch_to+44>:	sd	s7,72(a3)
+2: /x $tp = 0xffffffff80e0bdc0
+3: /x $sp = 0xffffffff80e03a90
+4: /x $s0 = 0xffffffff80e03b20
+5: /x $ra = 0xffffffff8055ad78
+(gdb) si
+255		REG_S s8,  TASK_THREAD_S8_RA(a3)
+1: x/i $pc
+=> 0xffffffff80562060 <__switch_to+48>:	sd	s8,80(a3)
+2: /x $tp = 0xffffffff80e0bdc0
+3: /x $sp = 0xffffffff80e03a90
+4: /x $s0 = 0xffffffff80e03b20
+5: /x $ra = 0xffffffff8055ad78
+(gdb) si
+256		REG_S s9,  TASK_THREAD_S9_RA(a3)
+1: x/i $pc
+=> 0xffffffff80562064 <__switch_to+52>:	sd	s9,88(a3)
+2: /x $tp = 0xffffffff80e0bdc0
+3: /x $sp = 0xffffffff80e03a90
+4: /x $s0 = 0xffffffff80e03b20
+5: /x $ra = 0xffffffff8055ad78
+(gdb) si
+257		REG_S s10, TASK_THREAD_S10_RA(a3)
+1: x/i $pc
+=> 0xffffffff80562068 <__switch_to+56>:	sd	s10,96(a3)
+2: /x $tp = 0xffffffff80e0bdc0
+3: /x $sp = 0xffffffff80e03a90
+4: /x $s0 = 0xffffffff80e03b20
+5: /x $ra = 0xffffffff8055ad78
+(gdb) si
+258		REG_S s11, TASK_THREAD_S11_RA(a3)
+1: x/i $pc
+=> 0xffffffff8056206c <__switch_to+60>:	sd	s11,104(a3)
+2: /x $tp = 0xffffffff80e0bdc0
+3: /x $sp = 0xffffffff80e03a90
+4: /x $s0 = 0xffffffff80e03b20
+5: /x $ra = 0xffffffff8055ad78
+(gdb) si
+260		REG_L ra,  TASK_THREAD_RA_RA(a4)
+1: x/i $pc
+=> 0xffffffff80562070 <__switch_to+64>:	ld	ra,0(a4)
+2: /x $tp = 0xffffffff80e0bdc0
+3: /x $sp = 0xffffffff80e03a90
+4: /x $s0 = 0xffffffff80e03b20
+5: /x $ra = 0xffffffff8055ad78
+(gdb) si
+261		REG_L sp,  TASK_THREAD_SP_RA(a4)
+1: x/i $pc
+=> 0xffffffff80562074 <__switch_to+68>:	ld	sp,8(a4)
+2: /x $tp = 0xffffffff80e0bdc0
+3: /x $sp = 0xffffffff80e03a90
+4: /x $s0 = 0xffffffff80e03b20
+5: /x $ra = 0xffffffff80562018
+(gdb) si
+__switch_to () at /home/k/SOC_SDK/nuclei-linux-sdk/linux/arch/riscv/kernel/entry.S:262
+262		REG_L s0,  TASK_THREAD_S0_RA(a4)
+1: x/i $pc
+=> 0xffffffff80562078 <__switch_to+72>:	ld	s0,16(a4)
+2: /x $tp = 0xffffffff80e0bdc0
+3: /x $sp = 0xff20000000043ee0
+4: /x $s0 = 0xffffffff80e03b20
+5: /x $ra = 0xffffffff80562018
+(gdb) si
+263		REG_L s1,  TASK_THREAD_S1_RA(a4)
+1: x/i $pc
+=> 0xffffffff8056207a <__switch_to+74>:	ld	s1,24(a4)
+2: /x $tp = 0xffffffff80e0bdc0
+3: /x $sp = 0xff20000000043ee0
+4: /x $s0 = 0xffffffff80559f08
+5: /x $ra = 0xffffffff80562018
+(gdb) si
+264		REG_L s2,  TASK_THREAD_S2_RA(a4)
+1: x/i $pc
+=> 0xffffffff8056207c <__switch_to+76>:	ld	s2,32(a4)
+2: /x $tp = 0xffffffff80e0bdc0
+3: /x $sp = 0xff20000000043ee0
+4: /x $s0 = 0xffffffff80559f08
+5: /x $ra = 0xffffffff80562018
+(gdb) si
+265		REG_L s3,  TASK_THREAD_S3_RA(a4)
+1: x/i $pc
+=> 0xffffffff80562080 <__switch_to+80>:	ld	s3,40(a4)
+2: /x $tp = 0xffffffff80e0bdc0
+3: /x $sp = 0xff20000000043ee0
+4: /x $s0 = 0xffffffff80559f08
+5: /x $ra = 0xffffffff80562018
+(gdb) si
+266		REG_L s4,  TASK_THREAD_S4_RA(a4)
+1: x/i $pc
+=> 0xffffffff80562084 <__switch_to+84>:	ld	s4,48(a4)
+2: /x $tp = 0xffffffff80e0bdc0
+3: /x $sp = 0xff20000000043ee0
+4: /x $s0 = 0xffffffff80559f08
+5: /x $ra = 0xffffffff80562018
+(gdb) si
+267		REG_L s5,  TASK_THREAD_S5_RA(a4)
+1: x/i $pc
+=> 0xffffffff80562088 <__switch_to+88>:	ld	s5,56(a4)
+2: /x $tp = 0xffffffff80e0bdc0
+3: /x $sp = 0xff20000000043ee0
+4: /x $s0 = 0xffffffff80559f08
+5: /x $ra = 0xffffffff80562018
+(gdb) si
+268		REG_L s6,  TASK_THREAD_S6_RA(a4)
+1: x/i $pc
+=> 0xffffffff8056208c <__switch_to+92>:	ld	s6,64(a4)
+2: /x $tp = 0xffffffff80e0bdc0
+3: /x $sp = 0xff20000000043ee0
+4: /x $s0 = 0xffffffff80559f08
+5: /x $ra = 0xffffffff80562018
+(gdb) si
+269		REG_L s7,  TASK_THREAD_S7_RA(a4)
+1: x/i $pc
+=> 0xffffffff80562090 <__switch_to+96>:	ld	s7,72(a4)
+2: /x $tp = 0xffffffff80e0bdc0
+3: /x $sp = 0xff20000000043ee0
+4: /x $s0 = 0xffffffff80559f08
+5: /x $ra = 0xffffffff80562018
+(gdb) si
+270		REG_L s8,  TASK_THREAD_S8_RA(a4)
+1: x/i $pc
+=> 0xffffffff80562094 <__switch_to+100>:	ld	s8,80(a4)
+2: /x $tp = 0xffffffff80e0bdc0
+3: /x $sp = 0xff20000000043ee0
+4: /x $s0 = 0xffffffff80559f08
+5: /x $ra = 0xffffffff80562018
+(gdb) si
+271		REG_L s9,  TASK_THREAD_S9_RA(a4)
+1: x/i $pc
+=> 0xffffffff80562098 <__switch_to+104>:	ld	s9,88(a4)
+2: /x $tp = 0xffffffff80e0bdc0
+3: /x $sp = 0xff20000000043ee0
+4: /x $s0 = 0xffffffff80559f08
+5: /x $ra = 0xffffffff80562018
+(gdb) si
+272		REG_L s10, TASK_THREAD_S10_RA(a4)
+1: x/i $pc
+=> 0xffffffff8056209c <__switch_to+108>:	ld	s10,96(a4)
+2: /x $tp = 0xffffffff80e0bdc0
+3: /x $sp = 0xff20000000043ee0
+4: /x $s0 = 0xffffffff80559f08
+5: /x $ra = 0xffffffff80562018
+(gdb) si
+273		REG_L s11, TASK_THREAD_S11_RA(a4)
+1: x/i $pc
+=> 0xffffffff805620a0 <__switch_to+112>:	ld	s11,104(a4)
+2: /x $tp = 0xffffffff80e0bdc0
+3: /x $sp = 0xff20000000043ee0
+4: /x $s0 = 0xffffffff80559f08
+5: /x $ra = 0xffffffff80562018
+(gdb) si
+275		move tp, a1
+1: x/i $pc
+=> 0xffffffff805620a4 <__switch_to+116>:	mv	tp,a1
+2: /x $tp = 0xffffffff80e0bdc0
+3: /x $sp = 0xff20000000043ee0
+4: /x $s0 = 0xffffffff80559f08
+5: /x $ra = 0xffffffff80562018
+(gdb) si
+276		ret
+1: x/i $pc
+=> 0xffffffff805620a6 <__switch_to+118>:	ret
+2: /x $tp = 0xff60000001570000
+3: /x $sp = 0xff20000000043ee0
+4: /x $s0 = 0xffffffff80559f08
+5: /x $ra = 0xffffffff80562018
+(gdb) si
+ret_from_fork () at /home/k/SOC_SDK/nuclei-linux-sdk/linux/arch/riscv/kernel/entry.S:219
+219		call schedule_tail
+1: x/i $pc
+=> 0xffffffff80562018 <ret_from_fork>:	auipc	ra,0xffae1
+2: /x $tp = 0xff60000001570000
+3: /x $sp = 0xff20000000043ee0
+4: /x $s0 = 0xffffffff80559f08
+5: /x $ra = 0xffffffff80562018
+(gdb) si
+0xffffffff8056201c	219		call schedule_tail
+1: x/i $pc
+=> 0xffffffff8056201c <ret_from_fork+4>:	jalr	1836(ra)
+2: /x $tp = 0xff60000001570000
+3: /x $sp = 0xff20000000043ee0
+4: /x $s0 = 0xffffffff80559f08
+5: /x $ra = 0xffffffff80043018
+(gdb) si
+0xffffffff80043744 in schedule_tail () at /home/k/SOC_SDK/nuclei-linux-sdk/linux/kernel/sched/core.c:4840
+^[[A4840	}
+1: x/i $pc
+=> 0xffffffff80043744 <schedule_tail>:	nop
+2: /x $tp = 0xff60000001570000
+3: /x $sp = 0xff20000000043ee0
+4: /x $s0 = 0xffffffff80559f08
+5: /x $ra = 0xffffffff80562020
+(gdb) si
+0xffffffff80043748	4840	}
+1: x/i $pc
+=> 0xffffffff80043748 <schedule_tail+4>:	nop
+2: /x $tp = 0xff60000001570000
+3: /x $sp = 0xff20000000043ee0
+4: /x $s0 = 0xffffffff80559f08
+5: /x $ra = 0xffffffff80562020
+(gdb) si
+schedule_tail (prev=0xffffffff80e0bdc0 <init_task>) at /home/k/SOC_SDK/nuclei-linux-sdk/linux/kernel/sched/core.c:5312
+5312		finish_task_switch(prev);
+1: x/i $pc
+=> 0xffffffff8004374c <schedule_tail>:	addi	sp,sp,-32
+2: /x $tp = 0xff60000001570000
+3: /x $sp = 0xff20000000043ee0
+4: /x $s0 = 0xffffffff80559f08
+5: /x $ra = 0xffffffff80562020
+(gdb) si
+0xffffffff8004374e	5312		finish_task_switch(prev);
+1: x/i $pc
+=> 0xffffffff8004374e <schedule_tail+2>:	sd	ra,24(sp)
+2: /x $tp = 0xff60000001570000
+3: /x $sp = 0xff20000000043ec0
+4: /x $s0 = 0xffffffff80559f08
+5: /x $ra = 0xffffffff80562020
+(gdb) si
+0xffffffff80043750	5312		finish_task_switch(prev);
+1: x/i $pc
+=> 0xffffffff80043750 <schedule_tail+4>:	sd	s0,16(sp)
+2: /x $tp = 0xff60000001570000
+3: /x $sp = 0xff20000000043ec0
+4: /x $s0 = 0xffffffff80559f08
+5: /x $ra = 0xffffffff80562020
+(gdb) si
+0xffffffff80043752	5312		finish_task_switch(prev);
+1: x/i $pc
+=> 0xffffffff80043752 <schedule_tail+6>:	addi	s0,sp,32
+2: /x $tp = 0xff60000001570000
+3: /x $sp = 0xff20000000043ec0
+4: /x $s0 = 0xffffffff80559f08
+5: /x $ra = 0xffffffff80562020
+(gdb) list
+5307		 * finish_task_switch() will drop rq->lock() and lower preempt_count
+5308		 * and the preempt_enable() will end up enabling preemption (on
+5309		 * PREEMPT_COUNT kernels).
+5310		 */
+5311	
+5312		finish_task_switch(prev);
+5313		preempt_enable();
+5314	
+5315		if (current->set_child_tid)
+5316			put_user(task_pid_vnr(current), current->set_child_tid);
+(gdb) 
+
