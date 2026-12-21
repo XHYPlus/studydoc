@@ -89,7 +89,7 @@ part2.已经基于cmdline在RK3568上搭建测试平台，根据beckoff官方手
     pid_t tid = get_tid();
    
 ```
-可执行程序要mcopy写入sd卡镜像，并通过umount进行挂载。
+可执行程序要mcopy写入sd卡镜像，并通过mount进行挂载。
 umount /mnt 2>/dev/null; mount -t vfat /dev/mmcblk0p1 /mnt
 /mnt/thread_demo 20
 /mnt/thread_demo 50 &
@@ -257,7 +257,7 @@ if (likely(prev != next)) {
 core.c line5325
 1.切换前的准备工作
 2.切换地址空间/页表
-	A.切去执行内核线程 分为user to kernel/kernel to kernel两种情况，对于后者不用切satp
+	A.切去执行内核线程 分为user to kernel/kernel to kernel两种情况，不用切satp
 	B.切去执行用户程序 ：执行membarrier_switch_mm(rq, prev->active_mm, next->mm);分情况处理satp
 3.切换cpu寄存器和内核栈：**切换上下文**ra(返回地址)/sp（栈指针）/s0~s11；以及tp
 /* Here we just switch the register state and the stack. */

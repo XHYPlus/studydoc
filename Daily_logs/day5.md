@@ -61,7 +61,7 @@ display ((struct task_struct *)$tp)->tgid
 2. Linux 如何从启动阶段进入多任务运行阶段?
 对于RISCV架构，系统上电经过BOOTROM、OPENSBI、UBOOT之后，跳转到第一条汇编指令_start处，这是一条跳转指令，跳转到_start_kernel,经过初始化、配置早期页表、开MMU等工作之后，跳转到Linux内核C函数入口start_kernel.此时还没有开启多线程，是PID0在工作，经过相当多的内核组件初始化，在start_kernel的结尾，rest_init,创建了线程PID1和PID2，其中PID1完成剩下的内核初始化工作后转变为用户态进程init,PID2则与所有的内核进程创建置有关。PID0进入idle模式，执行rest_init让linux系统进入多任务阶段。
 PID1中释放多核，此前只有主核工作。
-3. satp中PPN指向一个根页表的起始地址，一个根页表空间4KB，包含512个页表项；而一个页表项8字节，可以指向4KB空间。
+3. satp中PPN指向一个**根页表的起始地址**，一个根页表空间4KB，包含512个页表项；而一个页表项8字节，可以指向4KB空间。
 
 ## Parking Lot
 1.用GDB查看 PID1/2的生成

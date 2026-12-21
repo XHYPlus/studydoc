@@ -203,7 +203,7 @@ thread_sturct位于/linux/arch/riscv/include/asm/processer.h  line:53
 /* CPU-specific state of a task */
 struct thread_struct {
 	/* Callee-saved registers */
-	unsigned long ra;	//返回地址，指向跳转前的地址
+	unsigned long ra;	//返回地址，指向调用结束后要返回的地址，也就是ret后要去的地址
 	unsigned long sp;	/* Kernel mode stack */
 	unsigned long s[12];	/* s[0]: frame pointer *///s0-s11
 	struct __riscv_d_ext_state fstate;
@@ -252,7 +252,8 @@ ret_from_fork in section .text
 ```
 **ret_from_fork**是所有内核新任务的统一返回点，并且只执行一次。
 这个汇编入口就在entry.S中__switch_to的上面。
-**s0存放栈帧指针fp**，也就是栈中每次函数调用产生的栈帧。
+s0存放栈帧指针fp，也就是栈中每次函数调用产生的栈帧。
+**但是s0在这里不是fp,而是指向新任务需要执行的任务kernel_init**
 s0和sp反查：
 ```gdb
 (gdb) info symbol 0xffffffff80559f08
@@ -282,7 +283,7 @@ struct task_struct{
 	struct mm_struct		*active_mm;
 ```
 **mm_struct**是内存描述符，描述一个进程的用户态虚拟地址空间。（代码段、数据段、堆栈、**该进程的根页表pgd**）
-（根页表也就是写进satp的页表）
+（根页表也就是写进satp中根页表物理号PPN指向的那个）
 对于用户态进程： mm永远等于active_mm,指向该进程的mm_struct.
 对于内核态进程：mm为空。（内核态没有用户空间）
 	       active_mm和上一次 “用户任务切换至内核任务” 中的用户任务一致,也就是所谓“借用”
