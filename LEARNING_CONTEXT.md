@@ -1,6 +1,6 @@
 # 学习上下文 / Learning Context
 
-更新：2026-12-12（已复盘 Day 05）
+更新：2026-12-21（已复盘 Day 09）
 
 ## 背景与目标
 具备 MCU 固件、SPI/I2C/CAN、SoC SDK 与 FPGA 原型验证基础。未来约 12–16 周重点建立 Linux 内核与驱动机制的系统性认知，并形成可迁移的 BSP、系统验证和故障定位能力。
@@ -8,11 +8,11 @@
 
 AI 已降低知识检索和代码生成成本；学习重点不是背诵 API、寄存器字段或函数名，而是理解设计、机制之间的联系、运行时因果与工程诊断。
 
-## Day 05 后的规划调整（2026-12-12）
+## Day 09 后的规划调整（2026-12-21）
 - 面向芯片原厂 Linux BSP 与 SoC 平台软件研发。Linux 仍是学习主线，SOEM ESC Bench 是工作实践，AI 工程化训练贯穿开发与复盘。IgH 继续暂停。
-- 先完成一次任务切换实验，再提前研究启动链与独立构建。Linux Bring-up 是启动模型的工程目标。真实平台的硬件配置、交付时间和分工仍待确认。
+- 每天约半天 Linux。Day 10 限时收尾 satp，转入 SDK 构建。Day 10–15 启动链与独立构建，Day 16–22 设备树与驱动模型，Day 23–32 外设驱动。用工程问题带动内核原理学习。FPGA Bring-up 仍取决于硬件和项目分工。
 - 每日清单优先写一个可验证的机制问题。涉及架构差异时补一项 ARM64 对照，复盘时区分通用机制、RISC-V 实现和迁移时需要重验的假设。
-- RTL 阅读只用于辅助固件验证，先试学一周。RK3568 端侧推理保留为兴趣实验。具体安排见[学习路线](LEARNING_ROADMAP.md)，不新增每日打卡要求。
+- RTL 阅读只用于辅助固件验证，按项目问题选学。RK3568 端侧推理保留为兴趣实验。具体安排见[学习路线](LEARNING_ROADMAP.md)，不新增每日打卡要求。
 
 ## 实验环境
 - Nuclei Linux SDK：evalsoc / UX900FD / RV64IMAFDC，QEMU TCG，文档记录 8 hart、2 GiB、Linux 6.6.129+、Buildroot、Sv57。实际配置以当次运行结果为准。
@@ -28,7 +28,8 @@ AI 已降低知识检索和代码生成成本；学习重点不是背诵 API、�
 - Day 03：理解 satp 与分页；GDB 验证 MMU 开启后从物理入口切换到虚拟地址，实测 Sv57；观察 IgH 收发调用链、datagram_queue 与数据报结构。无需重复 MMU 开启实验。
 - Day 04：阅读 head.S，梳理 start_kernel 初始化阶段、rest_init 与 PID 0/1/2；调度器和驱动模型仍待深入，尚未完成 PID 1 用户态转换实验。原定 IgH Datagram 任务暂停，不要求补做。
 - [Day 05](Daily_logs/day5.md)（2026-12-11）已梳理 PID 1 的用户态启动路径。GDB 在 start_kernel 验证 `$tp == &init_task` 且 pid/tgid 均为 0。通过 ps 和 /proc 区分 init 与 kthreadd，初步理解 task_struct、调度状态与亲和性。
-- 已读到 PID 1 的 Cpus_allowed_list 为 0-7。当前镜像缺少 taskset，修改亲和性与观察实际切换仍待验证。下一步进入执行模型实验。
+- [Day 07](Daily_logs/day7.md) 至 [Day 09](Daily_logs/day9.md)：追踪任务切换，结合 [Day 08](Daily_logs/day8.md) 理解内核栈与地址空间借用。已在 __switch_to 读取 mm、active_mm、pgd 和 satp，尚未动态确认写入分支及切换前后差异。
+- Day 09 工作线：核对设备寻址及逻辑寻址与 FMMU 用例，补充 ARMW 单从站用例。实测结果另记。
 - RK3568 上的 ec_bench 使用 SOEM 2.0.1、CMake 3.27.9 和 aarch64-none-linux-gnu-gcc 10.3.1。日志记录了交互式 open/scan/close、从站能力读取和预期数量不匹配时的 FAIL 输出。用例注册、独立寄存器读取和批量执行的完整行为仍需结合工程核对。
 
 ## ESC Bench 当前约束
@@ -41,7 +42,7 @@ AI 已降低知识检索和代码生成成本；学习重点不是背诵 API、�
 3. 区分文档描述、源码推断、实测结果和未验证假设。
 4. 每个主题尽量建立概念模型、关键调用路径、可验证实验及跨平台迁移认识。
 5. QEMU 是系统性学习主线；SOEM 是工作主线；IgH/RK3568 暂停每日固定任务，后续按内核机制研究需求重新引入。
-6. 核心任务优先；不为打勾牺牲理解深度。允许有价值的自由探索，将非当前主题的疑问暂存于 Parking Lot。
+6. 核心任务优先；不为打勾牺牲理解深度。允许有价值的自由探索，将非当前主题的疑问暂存于 Parking Lot。 每日 TODO 供参考。学习者决定深入程度，AI 负责提示时间成本、复核结论、指出盲区并协助复盘。
 
 ## 协作与恢复上下文
 - [LEARNING_ROADMAP.md](LEARNING_ROADMAP.md)：六大认知模型与阶段规划。
