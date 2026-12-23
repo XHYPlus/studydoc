@@ -243,7 +243,7 @@ ELF Header:
 ```
 ##1.2 查看 Program Header，重点研究 LOAD 段
 elf内有2个段，真正加载的为LOAD段
-LOAD段偏移为0x10000
+LOAD段偏移为0x1000
 VMA=LMA=0x20000000，加载地址=运行地址，并且与入口地址一致
 Filesize=0xae8c0（约698.2KB）
 Flag只有R E不可写
@@ -441,7 +441,7 @@ lds语法：
 #2.5 查找 sbi、_end_sbi 等符号的定义。
 链接脚本中要拼接的.sbipayload在哪？
 位于freeloader/freeloader.s
-通过‘a’为opensbi.bin分配内存
+a是节属性声明，表示占用运行时内存空间
 ```asm
 .section .sbipayload,"a"
 .global sbi
