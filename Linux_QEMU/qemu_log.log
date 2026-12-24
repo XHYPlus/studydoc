@@ -1,0 +1,260 @@
+(conda)k@k-T34:~/SOC_SDK/nuclei-linux-sdk$ ./qemu_run.sh 
+>>> Using existing evalsoc SD image and Freeloader
+Run on qemu for simulation
+qemu-system-riscv64 --version
+QEMU emulator version 9.0.4 (v9.0.4-143-g1857be8c7d)
+Copyright (c) 2003-2024 Fabrice Bellard and the QEMU Project developers
+qemu-system-riscv64 -M nuclei_evalsoc,download=flashxip -smp 8 -m 2G -cpu nuclei-ux900fd,ext=_svpbmt_zicbom_sstc_sscofpmf_zba_zbb_zbc_zbs_zicond -bios /home/k/SOC_SDK/nuclei-linux-sdk/work/evalsoc/freeloader/freeloader.elf -nographic -drive file=/home/k/SOC_SDK/nuclei-linux-sdk/work/evalsoc/disk.img,if=sd,format=raw 
+
+OpenSBI v1.3
+Hello form OPENSBI M-mode!
+Build time: 2026-12-14 18:51:01 +0800
+Build compiler: gcc version 14.2.1 20240816 (g47ade337c)
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|___/_____|
+        | |
+        |_|
+
+Platform Name             : nuclei,evalsoc
+Platform Features         : medeleg
+Platform HART Count       : 8
+Platform IPI Device       : aclint-mswi
+Platform Timer Device     : aclint-mtimer @ 32768Hz
+Platform Console Device   : nuclei_uart
+Platform HSM Device       : ---
+Platform PMU Device       : ---
+Platform Reboot Device    : nuclei_reset
+Platform Shutdown Device  : nuclei_reset
+Platform Suspend Device   : ---
+Platform CPPC Device      : ---
+Firmware Base             : 0x80000000
+Firmware Size             : 392 KB
+Firmware RW Offset        : 0x40000
+Firmware RW Size          : 136 KB
+Firmware Heap Offset      : 0x56000
+Firmware Heap Size        : 48 KB (total), 3 KB (reserved), 9 KB (used), 35 KB (free)
+Firmware Scratch Size     : 4096 B (total), 760 B (used), 3336 B (free)
+Runtime SBI Version       : 1.0
+
+Domain0 Name              : root
+Domain0 Boot HART         : 5
+Domain0 HARTs             : 0*,1*,2*,3*,4*,5*,6*,7*
+Domain0 Region00          : 0x0000000018030000-0x000000001803ffff M: (I,R,W) S/U: ()
+Domain0 Region01          : 0x0000000080000000-0x000000008003ffff M: (R,X) S/U: ()
+Domain0 Region02          : 0x0000000080040000-0x000000008007ffff M: (R,W) S/U: ()
+Domain0 Region03          : 0x0000000000000000-0xffffffffffffffff M: (R,W,X) S/U: (R,W,X)
+Domain0 Next Address      : 0x0000000080200000
+Domain0 Next Arg1         : 0x0000000088000000
+Domain0 Next Mode         : S-mode
+Domain0 SysReset          : yes
+Domain0 SysSuspend        : yes
+
+Boot HART ID              : 5
+Boot HART Domain          : root
+Boot HART Priv Version    : v1.12
+Boot HART Base ISA        : rv64imafdc
+Boot HART ISA Extensions  : sscofpmf,time,sstc
+Boot HART PMP Count       : 16
+Boot HART PMP Granularity : 4
+Boot HART PMP Address Bits: 54
+Boot HART MHPM Count      : 29
+Boot HART MIDELEG         : 0x0000000000002222
+Boot HART MEDELEG         : 0x000000000000b109
+
+
+U-Boot 2024.01-00010-g0c7ce6ae63 (Dec 14 2026 - 18:50:43 +0800)
+
+CPU:   rv64imafdc_zicbom_svpbmt_sstc_sscofpmf
+Model: nuclei,evalsoc
+DRAM:  2 GiB
+Board: Initialized
+Core:  25 devices, 13 uclasses, devicetree: board
+MMC:   Nuclei SPI version 0x10208
+spi@10034000:mmc@0: 0
+Loading Environment from nowhere... OK
+In:    serial@10013000
+Out:   serial@10013000
+Err:   serial@10013000
+Hit any key to stop autoboot:  0 
+switch to partitions #0, OK
+mmc0 is current device
+Scanning mmc 0:1...
+Found U-Boot script /boot.scr
+764 bytes read in 14 ms (52.7 KiB/s)
+## Executing script at 80200000
+Boot images located in .
+NUCLEI-LAB: boot.scr is running
+Loading kernel: ./uImage.lz4
+5079865 bytes read in 5772 ms (859.4 KiB/s)
+Loading ramdisk: ./uInitrd.lz4
+8261515 bytes read in 9911 ms (813.5 KiB/s)
+Loading dtb: ./kernel.dtb
+7768 bytes read in 29 ms (260.7 KiB/s)
+Starts booting from SD
+## Booting kernel from Legacy Image at 83000000 ...
+   Image Name:   Linux
+   Image Type:   RISC-V Linux Kernel Image (lz4 compressed)
+   Data Size:    5079801 Bytes = 4.8 MiB
+   Load Address: 80400000
+   Entry Point:  80400000
+   Verifying Checksum ... OK
+## Loading init Ramdisk from Legacy Image at 88300000 ...
+   Image Name:   Initrd
+   Image Type:   RISC-V Linux RAMDisk Image (lz4 compressed)
+   Data Size:    8261451 Bytes = 7.9 MiB
+   Load Address: 00000000
+   Entry Point:  00000000
+   Verifying Checksum ... OK
+## Flattened Device Tree blob at 88000000
+   Booting using the fdt blob at 0x88000000
+Working FDT set to 88000000
+   Uncompressing Kernel Image
+   Using Device Tree in place at 0000000088000000, end 0000000088004e57
+Working FDT set to 88000000
+
+Starting kernel ...
+
+[    0.000000] Linux version 6.6.129+ (k@k-T34) (riscv64-unknown-linux-gnu-gcc (g47ade337c) 14.2.1 20240816, GNU ld (GNU Binutils) 2.44) #4 SMP Fri Dec 11 10:36:25 CST 2026
+[    0.000000] Machine model: nuclei,evalsoc
+[    0.000000] SBI specification v1.0 detected
+[    0.000000] SBI implementation ID=0x1 Version=0x10003
+[    0.000000] SBI TIME extension detected
+[    0.000000] SBI IPI extension detected
+[    0.000000] SBI RFENCE extension detected
+[    0.000000] SBI SRST extension detected
+[    0.000000] earlycon: sbi0 at I/O port 0x0 (options '')
+[    0.000000] printk: bootconsole [sbi0] enabled
+[    0.000000] efi: UEFI not found.
+[    0.000000] OF: reserved mem: 0x0000000080000000..0x000000008003ffff (256 KiB) nomap non-reusable mmode_resv0@80000000
+[    0.000000] OF: reserved mem: 0x0000000080040000..0x000000008007ffff (256 KiB) nomap non-reusable mmode_resv1@80040000
+[    0.000000] Zone ranges:
+[    0.000000]   DMA32    [mem 0x0000000080000000-0x00000000fdffffff]
+[    0.000000]   Normal   empty
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000080000000-0x000000008007ffff]
+[    0.000000]   node   0: [mem 0x0000000080080000-0x00000000fdffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000080000000-0x00000000fdffffff]
+[    0.000000] SBI HSM extension detected
+[    0.000000] Falling back to deprecated "riscv,isa"
+[    0.000000] riscv: base ISA extensions acdfim
+[    0.000000] riscv: ELF capabilities acdfim
+[    0.000000] percpu: Embedded 24 pages/cpu s58664 r8192 d31448 u98304
+[    0.000000] Kernel command line: earlycon=sbi console=ttyNUC0
+[    0.000000] Dentry cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 509040
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.000000] Memory: 2007272K/2064384K available (5504K kernel code, 4856K rwdata, 2048K rodata, 2358K init, 322K bss, 57112K reserved, 0K cma-reserved)
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=8, Nodes=1
+[    0.000000] ftrace: allocating 21969 entries in 86 pages
+[    0.000000] ftrace: allocated 86 pages with 4 groups
+[    0.000000] rcu: Hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=64 to nr_cpu_ids=8.
+[    0.000000] 	Rude variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 10 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=8
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] riscv-intc: 64 local interrupts mapped
+[    0.000000] plic: interrupt-controller@1c000000: mapped 53 interrupts with 8 handlers for 16 contexts.
+[    0.000000] riscv: providing IPIs using SBI IPI extension
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] clocksource: riscv_clocksource: mask: 0xffffffffffffffff max_cycles: 0x1ef4687b1, max_idle_ns: 112843571739654 ns
+[    0.000061] sched_clock: 64 bits at 33kHz, resolution 30517ns, wraps every 70368744171142ns
+[    0.000396] riscv-timer: Timer interrupt in S-mode is available via sstc extension
+[    0.003723] Calibrating delay loop (skipped), value calculated using timer frequency.. 0.06 BogoMIPS (lpj=327)
+[    0.004180] pid_max: default: 32768 minimum: 301
+[    0.005920] Mount-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.006164] Mountpoint-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.034210] RCU Tasks Rude: Setting shift to 3 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=8.
+[    0.036376] riscv: ELF compat mode supported
+[    0.036560] ASID allocator using 16 bits (65536 entries)
+[    0.037780] rcu: Hierarchical SRCU implementation.
+[    0.037933] rcu: 	Max phase no-delay instances is 1000.
+[    0.040100] EFI services will not be available.
+[    0.041961] smp: Bringing up secondary CPUs ...
+[    0.104461] cpu1: rdtime lacks granularity needed to measure unaligned access speed
+[    0.175567] cpu2: rdtime lacks granularity needed to measure unaligned access speed
+[    0.236419] cpu3: rdtime lacks granularity needed to measure unaligned access speed
+[    0.297363] cpu4: rdtime lacks granularity needed to measure unaligned access speed
+[    0.358032] cpu5: rdtime lacks granularity needed to measure unaligned access speed
+[    0.418579] cpu6: rdtime lacks granularity needed to measure unaligned access speed
+[    0.479187] cpu7: rdtime lacks granularity needed to measure unaligned access speed
+[    0.480041] smp: Brought up 1 node, 8 CPUs
+[    0.498016] devtmpfs: initialized
+[    0.504455] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
+[    0.505004] futex hash table entries: 2048 (order: 5, 131072 bytes, linear)
+[    0.506195] pinctrl core: initialized pinctrl subsystem
+[    0.513580] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.517303] DMA: preallocated 256 KiB GFP_KERNEL pool for atomic allocations
+[    0.518249] DMA: preallocated 256 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    0.579986] cpu0: rdtime lacks granularity needed to measure unaligned access speed
+[    0.606567] pps_core: LinuxPPS API ver. 1 registered
+[    0.606750] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.607055] PTP clock support registered
+[    0.618286] clocksource: Switched to clocksource riscv_clocksource
+[    0.628387] NET: Registered PF_INET protocol family
+[    0.630279] IP idents hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.635955] tcp_listen_portaddr_hash hash table entries: 1024 (order: 2, 16384 bytes, linear)
+[    0.636596] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.637084] TCP established hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.638519] TCP bind hash table entries: 16384 (order: 7, 524288 bytes, linear)
+[    0.639312] TCP: Hash tables configured (established 16384 bind 16384)
+[    0.641876] UDP hash table entries: 1024 (order: 3, 32768 bytes, linear)
+[    0.642547] UDP-Lite hash table entries: 1024 (order: 3, 32768 bytes, linear)
+[    0.644805] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.650634] workingset: timestamp_bits=62 max_order=19 bucket_order=0
+[    0.651245] Trying to unpack rootfs image as initramfs...
+[    0.666046] jitterentropy: Initialization failed with host not compliant with requirements: 9
+[    0.666412] NET: Registered PF_ALG protocol family
+[    0.667022] io scheduler mq-deadline registered
+[    0.667236] io scheduler kyber registered
+[    0.667449] io scheduler bfq registered
+[    0.786865] 10013000.serial: ttyNUC0 at MMIO 0x10013000 (irq = 12, base_baud = 3125000) is a Nuclei UART v0
+[    0.788238] printk: console [ttyNUC0] enabled
+[    0.788238] printk: console [ttyNUC0] enabled
+[    0.788635] printk: bootconsole [sbi0] disabled
+[    0.788635] printk: bootconsole [sbi0] disabled
+[    0.817260] brd: module loaded
+[    0.828552] loop: module loaded
+[    0.831481] nuclei_spi 10014000.spi: mapped; irq=13, cs=1
+[    0.840850] Freeing initrd memory: 8060K
+[    0.843597] spi-nor spi0.0: w25q512jvq (65536 Kbytes)
+[    0.898834] ftl_cs: FTL header not found.
+[    0.903289] nuclei_spi 10034000.spi: mapped; irq=14, cs=1
+[    0.950195] mmc_spi spi1.0: SD/MMC host mmc0, no WP, no poweroff, cd polling
+[    0.956420] NET: Registered PF_INET6 protocol family
+[    0.964843] Segment Routing with IPv6
+[    0.965118] In-situ OAM (IOAM) with IPv6
+[    0.965637] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    0.969573] NET: Registered PF_PACKET protocol family
+[    0.981018] clk: Disabling unused clocks
+[    1.050537] Freeing unused kernel image (initmem) memory: 2356K
+[    1.051757] Run /init as init process
+[    1.055450] mmc0: host does not support reading read-only switch, assuming write-enable
+[    1.055938] mmc0: new SD card on SPI
+[    1.059936] mmcblk0: mmc0:0000 QEMU! 1.00 GiB
+[    1.072631]  mmcblk0: p1
+Saving 256 bits of non-creditable seed for next boot
+Starting syslogd: OK
+Starting klogd: OK
+Running sysctl: OK
+eth0 device not present, will not configure it!
+Starting mdev... OK
+modprobe: can't change directory to '/lib/modules': No such file or directory
+Starting haveged: haveged: command socket is listening at fd 3
+OK
+Starting crond: OK
+[    2.185058] random: crng init done
+
+Welcome to Nuclei System Technology
+nucleisys login: root
+Password: 
+# 
+# 
+# 
+

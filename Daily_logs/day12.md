@@ -51,6 +51,16 @@ x/10i $pc
 
 x/8bx $a1
 0x88000000:	0xd0	0x0d	0xfe	0xed	0x00	0x00	0x1e	0x58
+fdt header的开头：
+struct fdt_header {
+    fdt32_t magic;
+    fdt32_t totalsize;
+    fdt32_t off_dt_struct;
+    fdt32_t off_dt_strings;
+    fdt32_t off_mem_rsvmap;
+    // ...
+};
+魔数是d00dfeed,size是0x1e58
 关注：
 寄存器	预期含义
 PC	OpenSBI 入口地址

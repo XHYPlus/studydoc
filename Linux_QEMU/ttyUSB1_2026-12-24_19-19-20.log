@@ -1,0 +1,452 @@
+[2026-12-24 19:19:23] Nuclei SDK Build Time: Sep 11 2026, 11:20:13
+[2026-12-24 19:19:23] Download Mode: DDR
+[2026-12-24 19:19:23] CPU Frequency 200717215 Hz
+[2026-12-24 19:19:23] CPU HartID: 0
+[2026-12-24 19:19:23] 
+[2026-12-24 19:19:24] /*****trained delay registers:*****/
+[2026-12-24 19:19:24] f0_rank0_db0_wrdqs_dly: cyc_lat=0, slv_dly=3c
+[2026-12-24 19:19:24] f0_rank0_db0_gt_dly: cyc_lat=7, slv_dly=10
+[2026-12-24 19:19:24] f0_rank0_db0_rdlvl_dly: dq0_dly_enc=0, dq0_rddqs_r_dly=94, dq0_rddqs_f_dly=94
+[2026-12-24 19:19:24] f0_rank0_db0_rdlvl_dly: dq1_dly_enc=0, dq1_rddqs_r_dly=a4, dq1_rddqs_f_dly=b8
+[2026-12-24 19:19:24] f0_rank0_db0_rdlvl_dly: dq2_dly_enc=0, dq2_rddqs_r_dly=78, dq2_rddqs_f_dly=94
+[2026-12-24 19:19:24] f0_rank0_db0_rdlvl_dly: dq3_dly_enc=0, dq3_rddqs_r_dly=88, dq3_rddqs_f_dly=9c
+[2026-12-24 19:19:24] f0_rank0_db0_rdlvl_dly: dq4_dly_enc=0, dq4_rddqs_r_dly=98, dq4_rddqs_f_dly=ac
+[2026-12-24 19:19:24] f0_rank0_db0_rdlvl_dly: dq5_dly_enc=0, dq5_rddqs_r_dly=8c, dq5_rddqs_f_dly=ac
+[2026-12-24 19:19:24] f0_rank0_db0_rdlvl_dly: dq6_dly_enc=0, dq6_rddqs_r_dly=7c, dq6_rddqs_f_dly=94
+[2026-12-24 19:19:24] f0_rank0_db0_rdlvl_dly: dq7_dly_enc=0, dq7_rddqs_r_dly=7c, dq7_rddqs_f_dly=94
+[2026-12-24 19:19:24] f0_rank0_db0_rdlvl_dly: dq8_dly_enc=0, dq8_rddqs_r_dly=98, dq8_rddqs_f_dly=bc
+[2026-12-24 19:19:24] f0_rank0_db0_wrdq0_dly:414
+[2026-12-24 19:19:24] f0_rank0_db0_wrdq1_dly:400
+[2026-12-24 19:19:24] f0_rank0_db0_wrdq2_dly:416
+[2026-12-24 19:19:24] f0_rank0_db0_wrdq3_dly:3fe
+[2026-12-24 19:19:24] f0_rank0_db0_wrdq4_dly:3fe
+[2026-12-24 19:19:24] f0_rank0_db0_wrdq5_dly:414
+[2026-12-24 19:19:24] f0_rank0_db0_wrdq6_dly:418
+[2026-12-24 19:19:24] f0_rank0_db0_wrdq7_dly:410
+[2026-12-24 19:19:24] f0_rank0_db0_wrdq8_dly:3f8
+[2026-12-24 19:19:24] f0_rank0_db1_wrdqs_dly: cyc_lat=0, slv_dly=26
+[2026-12-24 19:19:24] f0_rank0_db1_gt_dly: cyc_lat=7, slv_dly=10
+[2026-12-24 19:19:24] f0_rank0_db1_rdlvl_dly: dq0_dly_enc=0, dq0_rddqs_r_dly=8c, dq0_rddqs_f_dly=80
+[2026-12-24 19:19:24] f0_rank0_db1_rdlvl_dly: dq1_dly_enc=0, dq1_rddqs_r_dly=94, dq1_rddqs_f_dly=9c
+[2026-12-24 19:19:24] f0_rank0_db1_rdlvl_dly: dq2_dly_enc=0, dq2_rddqs_r_dly=80, dq2_rddqs_f_dly=84
+[2026-12-24 19:19:24] f0_rank0_db1_rdlvl_dly: dq3_dly_enc=0, dq3_rddqs_r_dly=84, dq3_rddqs_f_dly=8c
+[2026-12-24 19:19:24] f0_rank0_db1_rdlvl_dly: dq4_dly_enc=0, dq4_rddqs_r_dly=90, dq4_rddqs_f_dly=88
+[2026-12-24 19:19:24] f0_rank0_db1_rdlvl_dly: dq5_dly_enc=0, dq5_rddqs_r_dly=a8, dq5_rddqs_f_dly=8c
+[2026-12-24 19:19:24] f0_rank0_db1_rdlvl_dly: dq6_dly_enc=0, dq6_rddqs_r_dly=78, dq6_rddqs_f_dly=74
+[2026-12-24 19:19:24] f0_rank0_db1_rdlvl_dly: dq7_dly_enc=0, dq7_rddqs_r_dly=90, dq7_rddqs_f_dly=80
+[2026-12-24 19:19:24] f0_rank0_db1_rdlvl_dly: dq8_dly_enc=0, dq8_rddqs_r_dly=a4, dq8_rddqs_f_dly=a4
+[2026-12-24 19:19:24] f0_rank0_db1_wrdq0_dly:40a
+[2026-12-24 19:19:24] f0_rank0_db1_wrdq1_dly:3fc
+[2026-12-24 19:19:24] f0_rank0_db1_wrdq2_dly:40c
+[2026-12-24 19:19:24] f0_rank0_db1_wrdq3_dly:3fe
+[2026-12-24 19:19:24] f0_rank0_db1_wrdq4_dly:416
+[2026-12-24 19:19:24] f0_rank0_db1_wrdq5_dly:3fe
+[2026-12-24 19:19:24] f0_rank0_db1_wrdq6_dly:420
+[2026-12-24 19:19:24] f0_rank0_db1_wrdq7_dly:3fc
+[2026-12-24 19:19:24] f0_rank0_db1_wrdq8_dly:3f8
+[2026-12-24 19:19:24] f0_rank1_db0_wrdqs_dly: cyc_lat=0, slv_dly=36
+[2026-12-24 19:19:24] f0_rank1_db0_gt_dly: cyc_lat=7, slv_dly=2
+[2026-12-24 19:19:24] f0_rank1_db0_rdlvl_dly: dq0_dly_enc=0, dq0_rddqs_r_dly=8c, dq0_rddqs_f_dly=94
+[2026-12-24 19:19:24] f0_rank1_db0_rdlvl_dly: dq1_dly_enc=0, dq1_rddqs_r_dly=a4, dq1_rddqs_f_dly=b4
+[2026-12-24 19:19:24] f0_rank1_db0_rdlvl_dly: dq2_dly_enc=0, dq2_rddqs_r_dly=80, dq2_rddqs_f_dly=98
+[2026-12-24 19:19:24] f0_rank1_db0_rdlvl_dly: dq3_dly_enc=0, dq3_rddqs_r_dly=90, dq3_rddqs_f_dly=a4
+[2026-12-24 19:19:24] f0_rank1_db0_rdlvl_dly: dq4_dly_enc=0, dq4_rddqs_r_dly=94, dq4_rddqs_f_dly=a4
+[2026-12-24 19:19:24] f0_rank1_db0_rdlvl_dly: dq5_dly_enc=0, dq5_rddqs_r_dly=90, dq5_rddqs_f_dly=ac
+[2026-12-24 19:19:24] f0_rank1_db0_rdlvl_dly: dq6_dly_enc=0, dq6_rddqs_r_dly=80, dq6_rddqs_f_dly=94
+[2026-12-24 19:19:24] f0_rank1_db0_rdlvl_dly: dq7_dly_enc=0, dq7_rddqs_r_dly=80, dq7_rddqs_f_dly=98
+[2026-12-24 19:19:24] f0_rank1_db0_rdlvl_dly: dq8_dly_enc=0, dq8_rddqs_r_dly=98, dq8_rddqs_f_dly=b8
+[2026-12-24 19:19:24] f0_rank1_db0_wrdq0_dly:412
+[2026-12-24 19:19:24] f0_rank1_db0_wrdq1_dly:406
+[2026-12-24 19:19:24] f0_rank1_db0_wrdq2_dly:412
+[2026-12-24 19:19:24] f0_rank1_db0_wrdq3_dly:404
+[2026-12-24 19:19:24] f0_rank1_db0_wrdq4_dly:404
+[2026-12-24 19:19:24] f0_rank1_db0_wrdq5_dly:40a
+[2026-12-24 19:19:24] f0_rank1_db0_wrdq6_dly:41c
+[2026-12-24 19:19:24] f0_rank1_db0_wrdq7_dly:406
+[2026-12-24 19:19:24] f0_rank1_db0_wrdq8_dly:3ee
+[2026-12-24 19:19:24] f0_rank1_db1_wrdqs_dly: cyc_lat=0, slv_dly=2a
+[2026-12-24 19:19:24] f0_rank1_db1_gt_dly: cyc_lat=7, slv_dly=2
+[2026-12-24 19:19:24] f0_rank1_db1_rdlvl_dly: dq0_dly_enc=0, dq0_rddqs_r_dly=8c, dq0_rddqs_f_dly=7c
+[2026-12-24 19:19:24] f0_rank1_db1_rdlvl_dly: dq1_dly_enc=0, dq1_rddqs_r_dly=90, dq1_rddqs_f_dly=9c
+[2026-12-24 19:19:24] f0_rank1_db1_rdlvl_dly: dq2_dly_enc=0, dq2_rddqs_r_dly=78, dq2_rddqs_f_dly=84
+[2026-12-24 19:19:24] f0_rank1_db1_rdlvl_dly: dq3_dly_enc=0, dq3_rddqs_r_dly=8c, dq3_rddqs_f_dly=8c
+[2026-12-24 19:19:24] f0_rank1_db1_rdlvl_dly: dq4_dly_enc=0, dq4_rddqs_r_dly=90, dq4_rddqs_f_dly=88
+[2026-12-24 19:19:24] f0_rank1_db1_rdlvl_dly: dq5_dly_enc=0, dq5_rddqs_r_dly=a0, dq5_rddqs_f_dly=94
+[2026-12-24 19:19:24] f0_rank1_db1_rdlvl_dly: dq6_dly_enc=0, dq6_rddqs_r_dly=78, dq6_rddqs_f_dly=78
+[2026-12-24 19:19:24] f0_rank1_db1_rdlvl_dly: dq7_dly_enc=0, dq7_rddqs_r_dly=88, dq7_rddqs_f_dly=84
+[2026-12-24 19:19:24] f0_rank1_db1_rdlvl_dly: dq8_dly_enc=0, dq8_rddqs_r_dly=a0, dq8_rddqs_f_dly=98
+[2026-12-24 19:19:24] f0_rank1_db1_wrdq0_dly:40e
+[2026-12-24 19:19:24] f0_rank1_db1_wrdq1_dly:404
+[2026-12-24 19:19:24] f0_rank1_db1_wrdq2_dly:410
+[2026-12-24 19:19:24] f0_rank1_db1_wrdq3_dly:402
+[2026-12-24 19:19:24] f0_rank1_db1_wrdq4_dly:414
+[2026-12-24 19:19:24] f0_rank1_db1_wrdq5_dly:404
+[2026-12-24 19:19:24] f0_rank1_db1_wrdq6_dly:41e
+[2026-12-24 19:19:24] f0_rank1_db1_wrdq7_dly:3fc
+[2026-12-24 19:19:24] f0_rank1_db1_wrdq8_dly:3f6
+[2026-12-24 19:19:24] 
+[2026-12-24 19:19:24] /*****trained obs dly:*****/
+[2026-12-24 19:19:24] db0_rdlvl_obs_dq0_dqs_rise_dly: le_dly= 28, te_dly= f0, win_size= c8
+[2026-12-24 19:19:24] db0_rdlvl_obs_dq0_dqs_fall_dly: le_dly= 30, te_dly= f8, win_size= c8
+[2026-12-24 19:19:24] db0_rdlvl_obs_dq1_dqs_rise_dly: le_dly= 38, te_dly=110, win_size= d8
+[2026-12-24 19:19:24] db0_rdlvl_obs_dq1_dqs_fall_dly: le_dly= 40, te_dly=128, win_size= e8
+[2026-12-24 19:19:24] db0_rdlvl_obs_dq2_dqs_rise_dly: le_dly= 18, te_dly= e8, win_size= d0
+[2026-12-24 19:19:24] db0_rdlvl_obs_dq2_dqs_fall_dly: le_dly= 28, te_dly=108, win_size= e0
+[2026-12-24 19:19:24] db0_rdlvl_obs_dq3_dqs_rise_dly: le_dly= 30, te_dly= f0, win_size= c0
+[2026-12-24 19:19:24] db0_rdlvl_obs_dq3_dqs_fall_dly: le_dly= 40, te_dly=108, win_size= c8
+[2026-12-24 19:19:24] db0_rdlvl_obs_dq4_dqs_rise_dly: le_dly= 28, te_dly=100, win_size= d8
+[2026-12-24 19:19:24] db0_rdlvl_obs_dq4_dqs_fall_dly: le_dly= 38, te_dly=110, win_size= d8
+[2026-12-24 19:19:24] db0_rdlvl_obs_dq5_dqs_rise_dly: le_dly= 20, te_dly=100, win_size= e0
+[2026-12-24 19:19:24] db0_rdlvl_obs_dq5_dqs_fall_dly: le_dly= 38, te_dly=120, win_size= e8
+[2026-12-24 19:19:24] db0_rdlvl_obs_dq6_dqs_rise_dly: le_dly= 10, te_dly= f0, win_size= e0
+[2026-12-24 19:19:24] db0_rdlvl_obs_dq6_dqs_fall_dly: le_dly= 20, te_dly=108, win_size= e8
+[2026-12-24 19:19:24] db0_rdlvl_obs_dq7_dqs_rise_dly: le_dly= 10, te_dly= f0, win_size= e0
+[2026-12-24 19:19:24] db0_rdlvl_obs_dq7_dqs_fall_dly: le_dly= 28, te_dly=108, win_size= e0
+[2026-12-24 19:19:24] db0_rdlvl_obs_dq8_dqs_rise_dly: le_dly= 28, te_dly=108, win_size= e0
+[2026-12-24 19:19:24] db0_rdlvl_obs_dq8_dqs_fall_dly: le_dly= 48, te_dly=128, win_size= e0
+[2026-12-24 19:19:24] db0_wdqlvl_obs_dq0_dly: le_dly=3b4, te_dly=470, win_size= bc
+[2026-12-24 19:19:24] db0_wdqlvl_obs_dq1_dly: le_dly=3a4, te_dly=468, win_size= c4
+[2026-12-24 19:19:24] db0_wdqlvl_obs_dq2_dly: le_dly=3b4, te_dly=470, win_size= bc
+[2026-12-24 19:19:24] db0_wdqlvl_obs_dq3_dly: le_dly=3a0, te_dly=468, win_size= c8
+[2026-12-24 19:19:24] db0_wdqlvl_obs_dq4_dly: le_dly=3a4, te_dly=464, win_size= c0
+[2026-12-24 19:19:24] db0_wdqlvl_obs_dq5_dly: le_dly=3a4, te_dly=470, win_size= cc
+[2026-12-24 19:19:24] db0_wdqlvl_obs_dq6_dly: le_dly=3bc, te_dly=47c, win_size= c0
+[2026-12-24 19:19:24] db0_wdqlvl_obs_dq7_dly: le_dly=3a4, te_dly=468, win_size= c4
+[2026-12-24 19:19:24] db0_wdqlvl_obs_dq8_dly: le_dly=384, te_dly=458, win_size= d4
+[2026-12-24 19:19:24] db1_rdlvl_obs_dq0_dqs_rise_dly: le_dly= 20, te_dly= f8, win_size= d8
+[2026-12-24 19:19:24] db1_rdlvl_obs_dq0_dqs_fall_dly: le_dly=  8, te_dly= f0, win_size= e8
+[2026-12-24 19:19:24] db1_rdlvl_obs_dq1_dqs_rise_dly: le_dly= 20, te_dly=100, win_size= e0
+[2026-12-24 19:19:24] db1_rdlvl_obs_dq1_dqs_fall_dly: le_dly= 30, te_dly=108, win_size= d8
+[2026-12-24 19:19:24] db1_rdlvl_obs_dq2_dqs_rise_dly: le_dly=  8, te_dly= e8, win_size= e0
+[2026-12-24 19:19:24] db1_rdlvl_obs_dq2_dqs_fall_dly: le_dly= 18, te_dly= f0, win_size= d8
+[2026-12-24 19:19:24] db1_rdlvl_obs_dq3_dqs_rise_dly: le_dly= 20, te_dly= f8, win_size= d8
+[2026-12-24 19:19:24] db1_rdlvl_obs_dq3_dqs_fall_dly: le_dly= 20, te_dly= f8, win_size= d8
+[2026-12-24 19:19:24] db1_rdlvl_obs_dq4_dqs_rise_dly: le_dly= 20, te_dly=100, win_size= e0
+[2026-12-24 19:19:24] db1_rdlvl_obs_dq4_dqs_fall_dly: le_dly= 18, te_dly= f8, win_size= e0
+[2026-12-24 19:19:24] db1_rdlvl_obs_dq5_dqs_rise_dly: le_dly= 38, te_dly=108, win_size= d0
+[2026-12-24 19:19:24] db1_rdlvl_obs_dq5_dqs_fall_dly: le_dly= 30, te_dly= f8, win_size= c8
+[2026-12-24 19:19:24] db1_rdlvl_obs_dq6_dqs_rise_dly: le_dly=  8, te_dly= e8, win_size= e0
+[2026-12-24 19:19:24] db1_rdlvl_obs_dq6_dqs_fall_dly: le_dly=  8, te_dly= e8, win_size= e0
+[2026-12-24 19:19:24] db1_rdlvl_obs_dq7_dqs_rise_dly: le_dly= 18, te_dly= f8, win_size= e0
+[2026-12-24 19:19:24] db1_rdlvl_obs_dq7_dqs_fall_dly: le_dly= 18, te_dly= f0, win_size= d8
+[2026-12-24 19:19:24] db1_rdlvl_obs_dq8_dqs_rise_dly: le_dly= 30, te_dly=110, win_size= e0
+[2026-12-24 19:19:24] db1_rdlvl_obs_dq8_dqs_fall_dly: le_dly= 28, te_dly=108, win_size= e0
+[2026-12-24 19:19:24] db1_wdqlvl_obs_dq0_dly: le_dly=3a4, te_dly=478, win_size= d4
+[2026-12-24 19:19:24] db1_wdqlvl_obs_dq1_dly: le_dly=3a0, te_dly=468, win_size= c8
+[2026-12-24 19:19:24] db1_wdqlvl_obs_dq2_dly: le_dly=3a8, te_dly=478, win_size= d0
+[2026-12-24 19:19:24] db1_wdqlvl_obs_dq3_dly: le_dly=39c, te_dly=468, win_size= cc
+[2026-12-24 19:19:24] db1_wdqlvl_obs_dq4_dly: le_dly=3b0, te_dly=478, win_size= c8
+[2026-12-24 19:19:24] db1_wdqlvl_obs_dq5_dly: le_dly=3a0, te_dly=468, win_size= c8
+[2026-12-24 19:19:24] db1_wdqlvl_obs_dq6_dly: le_dly=3bc, te_dly=480, win_size= c4
+[2026-12-24 19:19:24] db1_wdqlvl_obs_dq7_dly: le_dly=390, te_dly=468, win_size= d8
+[2026-12-24 19:19:24] db1_wdqlvl_obs_dq8_dly: le_dly=38c, te_dly=460, win_size= d4
+[2026-12-24 19:19:24] 
+[2026-12-24 19:19:24] /*****training status:*****/
+[2026-12-24 19:19:24] db0_mstr_obs: byp_mode=0, half_clk_mode=0, dly_enc_avg=0x7c
+[2026-12-24 19:19:24] db1_mstr_obs: byp_mode=0, half_clk_mode=0, dly_enc_avg=0x7f
+[2026-12-24 19:19:24] cbt_status:0 (r0_grp0_cslvl_err=0, r0_grp0_calvl_err=0)
+[2026-12-24 19:19:24] cbt_status:0 (r1_grp0_cslvl_err=0, r1_grp0_calvl_err=0)
+[2026-12-24 19:19:24] db0_lvl_status=0 (r0_wrlvl_err=0, r0_gtlvl_err=0, r0_rdlvl_err=0, r0_wdqlvl_err=0)
+[2026-12-24 19:19:25] db0_lvl_status=0 (r1_wrlvl_err=0, r1_gtlvl_err=0, r1_rdlvl_err=0, r1_wdqlvl_err=0)
+[2026-12-24 19:19:25] db1_lvl_status=0 (r0_wrlvl_err=0, r0_gtlvl_err=0, r0_rdlvl_err=0, r0_wdqlvl_err=0)
+[2026-12-24 19:19:25] db1_lvl_status=0 (r1_wrlvl_err=0, r1_gtlvl_err=0, r1_rdlvl_err=0, r1_wdqlvl_err=0)
+[2026-12-24 19:19:25] idt_lvl_status:0 (r0_wrlvl_err=0, r0_gtlvl_err=0, r0_rdlvl_err=0, r0_wdqlvl_err=0, r0_calvl_err=0)
+[2026-12-24 19:19:25] idt_lvl_status:0 (r1_wrlvl_err=0, r1_gtlvl_err=0, r1_rdlvl_err=0, r1_wdqlvl_err=0, r1_calvl_err=0)
+[2026-12-24 19:19:25] ================================
+[2026-12-24 19:19:25] DDR PHY training is succeeded!!!
+[2026-12-24 19:19:25] PLL freq:1504MHZ, active rank:3
+[2026-12-24 19:19:25] ================================
+[2026-12-24 19:19:25] phy_init_vref=0x4040, wr_ensclie=0x8, rd_enslice=0x4, rd_tsel_en=1, pvt_code=0x504
+[2026-12-24 19:19:25] trained db0_vref=0x3030, trained db1_vref=0x2f2f
+[2026-12-24 19:19:25] ca_odt=0x0, r0_ca_vref(phy reg)=0x6b, r0_MR12=0x6b, r1_ca_vref(phy reg)=0x71, r1_MR12=0x71
+[2026-12-24 19:19:25] dq_odt=0x4, r0_dq_vref(phy reg)=0x24, r0_MR14=0x24, r1_dq_vref(phy reg)=0x24, r1_MR14=0x24
+[2026-12-24 19:19:25] dis_auto_ctrlupd=0, phymstr_en=1, srf_en=1, powerdown_en=1, sr_powerdown_en=1
+[2026-12-24 19:19:25] core0 boot init start!!!
+[2026-12-24 19:19:25] core0 boot init ok!!!
+[2026-12-24 19:19:24] 
+[2026-12-24 19:19:25] OpenSBI v1.3
+[2026-12-24 19:19:25] Build time: 2026-12-23 09:55:47 +0800
+[2026-12-24 19:19:25] Build compiler: gcc version 14.2.1 20240816 (g47ade337c)
+[2026-12-24 19:19:25]    ____                    _____ ____ _____
+[2026-12-24 19:19:25]   / __ \                  / ____|  _ \_   _|
+[2026-12-24 19:19:25]  | |  | |_ __   ___ _ __ | (___ | |_) || |
+[2026-12-24 19:19:25]  | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+[2026-12-24 19:19:25]  | |__| | |_) |  __/ | | |____) | |_) || |_
+[2026-12-24 19:19:25]   \____/| .__/ \___|_| |_|_____/|___/_____|
+[2026-12-24 19:19:25]         | |
+[2026-12-24 19:19:25]         |_|
+[2026-12-24 19:19:25] 
+[2026-12-24 19:19:25] Platform Name             : nuclei,p0soc
+[2026-12-24 19:19:25] Platform Features         : medeleg
+[2026-12-24 19:19:25] Platform HART Count       : 2
+[2026-12-24 19:19:25] Platform IPI Device       : aclint-mswi
+[2026-12-24 19:19:25] Platform Timer Device     : aclint-mtimer @ 1000000Hz
+[2026-12-24 19:19:25] Platform Console Device   : nuclei_uart
+[2026-12-24 19:19:25] Platform HSM Device       : ---
+[2026-12-24 19:19:25] Platform PMU Device       : ---
+[2026-12-24 19:19:25] Platform Reboot Device    : nuclei_reset
+[2026-12-24 19:19:25] Platform Shutdown Device  : nuclei_reset
+[2026-12-24 19:19:25] Platform Suspend Device   : ---
+[2026-12-24 19:19:25] Platform CPPC Device      : ---
+[2026-12-24 19:19:25] Firmware Base             : 0x0
+[2026-12-24 19:19:25] Firmware Size             : 332 KB
+[2026-12-24 19:19:25] Firmware RW Offset        : 0x40000
+[2026-12-24 19:19:25] Firmware RW Size          : 76 KB
+[2026-12-24 19:19:25] Firmware Heap Offset      : 0x4a000
+[2026-12-24 19:19:25] Firmware Heap Size        : 36 KB (total), 2 KB (reserved), 9 KB (used), 24 KB (free)
+[2026-12-24 19:19:25] Firmware Scratch Size     : 4096 B (total), 760 B (used), 3336 B (free)
+[2026-12-24 19:19:25] Runtime SBI Version       : 1.0
+[2026-12-24 19:19:25] 
+[2026-12-24 19:19:25] Domain0 Name              : root
+[2026-12-24 19:19:25] Domain0 Boot HART         : 1
+[2026-12-24 19:19:25] Domain0 HARTs             : 0*,1*
+[2026-12-24 19:19:25] Domain0 Region00          : 0x0000000f90030000-0x0000000f9003ffff M: (I,R,W) S/U: ()
+[2026-12-24 19:19:25] Domain0 Region01          : 0x0000000000040000-0x000000000005ffff M: (R,W) S/U: ()
+[2026-12-24 19:19:25] Domain0 Region02          : 0x0000000000000000-0x000000000003ffff M: (R,X) S/U: ()
+[2026-12-24 19:19:25] Domain0 Region03          : 0x0000000000000000-0xffffffffffffffff M: (R,W,X) S/U: (R,W,X)
+[2026-12-24 19:19:25] Domain0 Next Address      : 0x0000000000200000
+[2026-12-24 19:19:25] Domain0 Next Arg1         : 0x0000000008000000
+[2026-12-24 19:19:25] Domain0 Next Mode         : S-mode
+[2026-12-24 19:19:25] Domain0 SysReset          : yes
+[2026-12-24 19:19:25] Domain0 SysSuspend        : yes
+[2026-12-24 19:19:25] 
+[2026-12-24 19:19:25] Boot HART ID              : 1
+[2026-12-24 19:19:25] Boot HART Domain          : root
+[2026-12-24 19:19:25] Boot HART Priv Version    : v1.12
+[2026-12-24 19:19:25] Boot HART Base ISA        : rv64imafdcbpk
+[2026-12-24 19:19:25] Boot HART ISA Extensions  : sscofpmf,time,sstc
+[2026-12-24 19:19:25] Boot HART PMP Count       : 8
+[2026-12-24 19:19:25] Boot HART PMP Granularity : 4096
+[2026-12-24 19:19:25] Boot HART PMP Address Bits: 34
+[2026-12-24 19:19:25] Boot HART MHPM Count      : 4
+[2026-12-24 19:19:25] Boot HART MIDELEG         : 0x0000000000002222
+[2026-12-24 19:19:25] Boot HART MEDELEG         : 0x000000000000b109
+[2026-12-24 19:19:25] 
+[2026-12-24 19:19:25] 
+[2026-12-24 19:19:25] U-Boot 2024.01 (Dec 23 2026 - 09:55:52 +0800)
+[2026-12-24 19:19:25] 
+[2026-12-24 19:19:25] CPU:   rv64imafdc_zicbom_svpbmt_sstc_sscofpmf
+[2026-12-24 19:19:25] Model: nuclei,p0soc
+[2026-12-24 19:19:25] DRAM:  2 GiB
+[2026-12-24 19:19:25] Board: Initialized
+[2026-12-24 19:19:25] Core:  26 devices, 12 uclasses, devicetree: board
+[2026-12-24 19:19:25] MMC:   nuclei_mmc: 0
+[2026-12-24 19:19:25] Loading Environment from nowhere... OK
+[2026-12-24 19:19:25] In:    serial@f9c250000
+[2026-12-24 19:19:25] Out:   serial@f9c250000
+[2026-12-24 19:19:25] Err:   serial@f9c250000
+[2026-12-24 19:19:31] Hit any key to stop autoboot:  0 
+[2026-12-24 19:19:31] clk_div:1f4-bebc200-61a80
+[2026-12-24 19:19:31] clk_div:1f4-bebc200-61a80
+[2026-12-24 19:19:31] clk_div:4-bebc200-2faf080
+[2026-12-24 19:19:31] switch to partitions #0, OK
+[2026-12-24 19:19:31] mmc0 is current device
+[2026-12-24 19:19:31] Scanning mmc 0:1...
+[2026-12-24 19:19:31] Found U-Boot script /boot.scr
+[2026-12-24 19:19:31] 719 bytes read in 18 ms (38.1 KiB/s)
+[2026-12-24 19:19:31] ## Executing script at 00200000
+[2026-12-24 19:19:31] Boot images located in .
+[2026-12-24 19:19:31] Loading kernel: ./uImage.lz4
+[2026-12-24 19:19:31] 4338985 bytes read in 665 ms (6.2 MiB/s)
+[2026-12-24 19:19:31] Loading ramdisk: ./uInitrd.lz4
+[2026-12-24 19:19:33] 8159200 bytes read in 1232 ms (6.3 MiB/s)
+[2026-12-24 19:19:33] Loading dtb: ./kernel.dtb
+[2026-12-24 19:19:33] 11295 bytes read in 18 ms (612.3 KiB/s)
+[2026-12-24 19:19:33] Starts booting from SD
+[2026-12-24 19:19:33] ## Booting kernel from Legacy Image at 03000000 ...
+[2026-12-24 19:19:33]    Image Name:   Linux
+[2026-12-24 19:19:33]    Image Type:   RISC-V Linux Kernel Image (lz4 compressed)
+[2026-12-24 19:19:33]    Data Size:    4338921 Bytes = 4.1 MiB
+[2026-12-24 19:19:33]    Load Address: 00400000
+[2026-12-24 19:19:33]    Entry Point:  00400000
+[2026-12-24 19:19:33]    Verifying Checksum ... OK
+[2026-12-24 19:19:33] ## Loading init Ramdisk from Legacy Image at 08300000 ...
+[2026-12-24 19:19:33]    Image Name:   Initrd
+[2026-12-24 19:19:33]    Image Type:   RISC-V Linux RAMDisk Image (lz4 compressed)
+[2026-12-24 19:19:33]    Data Size:    8159136 Bytes = 7.8 MiB
+[2026-12-24 19:19:33]    Load Address: 00000000
+[2026-12-24 19:19:33]    Entry Point:  00000000
+[2026-12-24 19:19:33]    Verifying Checksum ... OK
+[2026-12-24 19:19:33] ## Flattened Device Tree blob at 08000000
+[2026-12-24 19:19:33]    Booting using the fdt blob at 0x8000000
+[2026-12-24 19:19:33] Working FDT set to 8000000
+[2026-12-24 19:19:33]    Uncompressing Kernel Image
+[2026-12-24 19:19:33]    Using Device Tree in place at 0000000008000000, end 0000000008005c1e
+[2026-12-24 19:19:33] Working FDT set to 8000000
+[2026-12-24 19:19:33] 
+[2026-12-24 19:19:33] Starting kernel ...
+[2026-12-24 19:19:33] 
+[2026-12-24 19:19:33] [    0.000000] Linux version 6.6.143 (k@k-T34) (riscv64-unknown-linux-gnu-gcc (g47ade337c) 14.2.1 20240816, GNU ld (GNU Binutils) 2.44) #1 SMP Wed Dec 23 10:00:02 CST 2026
+[2026-12-24 19:19:33] [    0.000000] Machine model: nuclei,p0soc
+[2026-12-24 19:19:33] [    0.000000] SBI specification v1.0 detected
+[2026-12-24 19:19:33] [    0.000000] SBI implementation ID=0x1 Version=0x10003
+[2026-12-24 19:19:33] [    0.000000] SBI TIME extension detected
+[2026-12-24 19:19:33] [    0.000000] SBI IPI extension detected
+[2026-12-24 19:19:33] [    0.000000] SBI RFENCE extension detected
+[2026-12-24 19:19:33] [    0.000000] SBI SRST extension detected
+[2026-12-24 19:19:33] [    0.000000] earlycon: sbi0 at I/O port 0x0 (options '')
+[2026-12-24 19:19:33] [    0.000000] printk: bootconsole [sbi0] enabled
+[2026-12-24 19:19:33] [    0.000000] efi: UEFI not found.
+[2026-12-24 19:19:33] [    0.000000] OF: reserved mem: 0x0000000000000000..0x000000000003ffff (256 KiB) nomap non-reusable mmode_resv1@0
+[2026-12-24 19:19:33] [    0.000000] OF: reserved mem: 0x0000000000040000..0x000000000005ffff (128 KiB) nomap non-reusable mmode_resv0@40000
+[2026-12-24 19:19:33] [    0.000000] OF: reserved mem: 0x000000007e000000..0x000000007e037fff (224 KiB) nomap non-reusable region@7E000000
+[2026-12-24 19:19:33] [    0.000000] OF: reserved mem: 0x000000007e038000..0x000000007e06ffff (224 KiB) nomap non-reusable region@7E038000
+[2026-12-24 19:19:33] [    0.000000] OF: reserved mem: 0x000000007e070000..0x000000007e077fff (32 KiB) nomap non-reusable region@7E070000
+[2026-12-24 19:19:33] [    0.000000] OF: reserved mem: 0x000000007e078000..0x000000007e07ffff (32 KiB) nomap non-reusable region@7E078000
+[2026-12-24 19:19:33] [    0.000000] OF: reserved mem: 0x000000007e080000..0x000000007e0fffff (512 KiB) nomap non-reusable region@7E080000
+[2026-12-24 19:19:33] [    0.000000] OF: reserved mem: 0x000000007e100000..0x000000007e10ffff (64 KiB) nomap non-reusable rpmsg@7E100000
+[2026-12-24 19:19:33] [    0.000000] Reserved memory: created DMA memory pool at 0x000000007e110000, size 0 MiB
+[2026-12-24 19:19:33] [    0.000000] OF: reserved mem: initialized node rpmsg_dma@7E110000, compatible id shared-dma-pool
+[2026-12-24 19:19:33] [    0.000000] OF: reserved mem: 0x000000007e110000..0x000000007e1fffff (960 KiB) nomap non-reusable rpmsg_dma@7E110000
+[2026-12-24 19:19:33] [    0.000000] Zone ranges:
+[2026-12-24 19:19:34] [    0.000000]   DMA32    [mem 0x0000000000000000-0x000000007fffffff]
+[2026-12-24 19:19:34] [    0.000000]   Normal   empty
+[2026-12-24 19:19:34] [    0.000000] Movable zone start for each node
+[2026-12-24 19:19:34] [    0.000000] Early memory node ranges
+[2026-12-24 19:19:34] [    0.000000]   node   0: [mem 0x0000000000000000-0x000000000005ffff]
+[2026-12-24 19:19:34] [    0.000000]   node   0: [mem 0x0000000000060000-0x000000007dffffff]
+[2026-12-24 19:19:34] [    0.000000]   node   0: [mem 0x000000007e000000-0x000000007e1fffff]
+[2026-12-24 19:19:34] [    0.000000]   node   0: [mem 0x000000007e200000-0x000000007fffffff]
+[2026-12-24 19:19:34] [    0.000000] Initmem setup node 0 [mem 0x0000000000000000-0x000000007fffffff]
+[2026-12-24 19:19:34] [    0.000000] SBI HSM extension detected
+[2026-12-24 19:19:34] [    0.000000] Falling back to deprecated "riscv,isa"
+[2026-12-24 19:19:34] [    0.000000] riscv: base ISA extensions acdfim
+[2026-12-24 19:19:34] [    0.000000] riscv: ELF capabilities acdfim
+[2026-12-24 19:19:34] [    0.000000] percpu: Embedded 16 pages/cpu s25064 r8192 d32280 u65536
+[2026-12-24 19:19:34] [    0.000000] Kernel command line: earlycon=sbi console=ttyNUC0 clk_ignore_unused
+[2026-12-24 19:19:34] [    0.000000] Dentry cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[2026-12-24 19:19:34] [    0.000000] Inode-cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[2026-12-24 19:19:34] [    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 517120
+[2026-12-24 19:19:34] [    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[2026-12-24 19:19:34] [    0.000000] Memory: 2038404K/2097152K available (5021K kernel code, 4746K rwdata, 2048K rodata, 2133K init, 311K bss, 58748K reserved, 0K cma-reserved)
+[2026-12-24 19:19:34] [    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+[2026-12-24 19:19:34] [    0.000000] rcu: Hierarchical RCU implementation.
+[2026-12-24 19:19:34] [    0.000000] rcu:     RCU restricting CPUs from NR_CPUS=64 to nr_cpu_ids=2.
+[2026-12-24 19:19:34] [    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 10 jiffies.
+[2026-12-24 19:19:34] [    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=2
+[2026-12-24 19:19:34] [    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[2026-12-24 19:19:34] [    0.000000] riscv-intc: 64 local interrupts mapped
+[2026-12-24 19:19:34] [    0.000000] plic: interrupt-controller@f94000000: mapped 127 interrupts with 2 handlers for 4 contexts.
+[2026-12-24 19:19:34] [    0.000000] riscv: providing IPIs using SBI IPI extension
+[2026-12-24 19:19:34] [    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[2026-12-24 19:19:34] [    0.000000] clocksource: riscv_clocksource: mask: 0xffffffffffffffff max_cycles: 0x1d854df40, max_idle_ns: 3526361616960 ns
+[2026-12-24 19:19:34] [    0.000004] sched_clock: 64 bits at 1000kHz, resolution 1000ns, wraps every 2199023255500ns
+[2026-12-24 19:19:34] [    0.008026] riscv-timer: Timer interrupt in S-mode is available via sstc extension
+[2026-12-24 19:19:34] [    0.015701] Calibrating delay loop (skipped), value calculated using timer frequency.. 2.00 BogoMIPS (lpj=10000)
+[2026-12-24 19:19:34] [    0.025014] pid_max: default: 32768 minimum: 301
+[2026-12-24 19:19:34] [    0.030133] Mount-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[2026-12-24 19:19:34] [    0.036613] Mountpoint-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[2026-12-24 19:19:34] [    0.054478] riscv: ELF compat mode supported
+[2026-12-24 19:19:34] [    0.054576] ASID allocator using 16 bits (65536 entries)
+[2026-12-24 19:19:34] [    0.063213] rcu: Hierarchical SRCU implementation.
+[2026-12-24 19:19:34] [    0.067057] rcu:     Max phase no-delay instances is 1000.
+[2026-12-24 19:19:34] [    0.073495] EFI services will not be available.
+[2026-12-24 19:19:34] [    0.077775] smp: Bringing up secondary CPUs ...
+[2026-12-24 19:19:34] [    0.137366] cpu1: Ratio of byte access time to unaligned word access is 0.16, unaligned accesses are slow
+[2026-12-24 19:19:34] [    0.145719] smp: Brought up 1 node, 2 CPUs
+[2026-12-24 19:19:34] [    0.154048] devtmpfs: initialized
+[2026-12-24 19:19:34] [    0.168467] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
+[2026-12-24 19:19:34] [    0.176572] futex hash table entries: 512 (order: 3, 32768 bytes, linear)
+[2026-12-24 19:19:34] [    0.183520] pinctrl core: initialized pinctrl subsystem
+[2026-12-24 19:19:34] [    0.192041] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[2026-12-24 19:19:34] [    0.198343] DMA: preallocated 256 KiB GFP_KERNEL pool for atomic allocations
+[2026-12-24 19:19:34] [    0.204050] DMA: preallocated 256 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[2026-12-24 19:19:34] [    0.271562] cpu0: Ratio of byte access time to unaligned word access is 0.16, unaligned accesses are slow
+[2026-12-24 19:19:34] [    0.280621] nuclei rpmsg driver is registered.
+[2026-12-24 19:19:34] [    0.298408] nuclei-ccu f9c880000.clock-controller: Nuclei CCU registered, 164 clock slots
+[2026-12-24 19:19:34] [    0.308688] nuclei-t0-pinctrl f9ca00000.iomuxc: initialized NUCLEI pinctrl driver
+[2026-12-24 19:19:34] [    0.336365] pps_core: LinuxPPS API ver. 1 registered
+[2026-12-24 19:19:34] [    0.339677] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[2026-12-24 19:19:34] [    0.348648] PTP clock support registered
+[2026-12-24 19:19:34] [    0.356000] clocksource: Switched to clocksource riscv_clocksource
+[2026-12-24 19:19:34] [    0.370028] NET: Registered PF_INET protocol family
+[2026-12-24 19:19:34] [    0.374141] IP idents hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[2026-12-24 19:19:34] [    0.389099] tcp_listen_portaddr_hash hash table entries: 1024 (order: 2, 16384 bytes, linear)
+[2026-12-24 19:19:34] [    0.395906] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[2026-12-24 19:19:34] [    0.403289] TCP established hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[2026-12-24 19:19:34] [    0.411334] TCP bind hash table entries: 16384 (order: 7, 524288 bytes, linear)
+[2026-12-24 19:19:34] [    0.423524] TCP: Hash tables configured (established 16384 bind 16384)
+[2026-12-24 19:19:34] [    0.428764] UDP hash table entries: 1024 (order: 3, 32768 bytes, linear)
+[2026-12-24 19:19:34] [    0.434894] UDP-Lite hash table entries: 1024 (order: 3, 32768 bytes, linear)
+[2026-12-24 19:19:34] [    0.442372] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[2026-12-24 19:19:34] [    0.451784] workingset: timestamp_bits=62 max_order=19 bucket_order=0
+[2026-12-24 19:19:34] [    0.453686] Trying to unpack rootfs image as initramfs...
+[2026-12-24 19:19:35] [    0.657529] NET: Registered PF_ALG protocol family
+[2026-12-24 19:19:35] [    0.660882] io scheduler mq-deadline registered
+[2026-12-24 19:19:35] [    0.665064] io scheduler kyber registered
+[2026-12-24 19:19:35] [    0.669121] io scheduler bfq registered
+[2026-12-24 19:19:35] [    0.737246] gpio-nuclei f9c480000.lgpio: probed, ngpio=32, mask=0xff00000f, parent_irq=12
+[2026-12-24 19:19:35] [    0.745318] nuclei-dmac f9c900000.sys_udma: dma mem channels 8, pa channels 0, dma requests 8
+[2026-12-24 19:19:35] [    0.755589] nuclei-dmac f9c900000.sys_udma: NUCLEI DMAC driver (8 vchan) (8 pchan)
+[2026-12-24 19:19:35] [    0.762180] nuclei-dmac f9c910000.acc_udma0: dma mem channels 2, pa channels 13, dma requests 103
+[2026-12-24 19:19:35] [    0.805048] debugfs: Directory 'f9c910000.acc_udma0' with parent 'dmaengine' already present!
+[2026-12-24 19:19:35] [    0.811873] nuclei-dmac f9c910000.acc_udma0: NUCLEI DMAC driver (103 vchan) (15 pchan)
+[2026-12-24 19:19:35] [    0.820126] nuclei-dmac f9c920000.acc_udma1: dma mem channels 2, pa channels 12, dma requests 94
+[2026-12-24 19:19:35] [    0.860704] debugfs: Directory 'f9c920000.acc_udma1' with parent 'dmaengine' already present!
+[2026-12-24 19:19:35] [    0.867527] nuclei-dmac f9c920000.acc_udma1: NUCLEI DMAC driver (94 vchan) (14 pchan)
+[2026-12-24 19:19:35] [    1.265830] f9c250000.serial: ttyNUC0 at MMIO 0xf9c250000 (irq = 16, base_baud = 6250000) is a Nuclei UART v0
+[2026-12-24 19:19:35] [    1.274128] printk: console [ttyNUC0] enabled
+[2026-12-24 19:19:35] [    1.274128] printk: console [ttyNUC0] enabled
+[2026-12-24 19:19:35] [    1.282212] printk: bootconsole [sbi0] disabled
+[2026-12-24 19:19:35] [    1.282212] printk: bootconsole [sbi0] disabled
+[2026-12-24 19:19:35] [    1.326561] Freeing initrd memory: 7960K
+[2026-12-24 19:19:35] [    1.340047] brd: module loaded
+[2026-12-24 19:19:35] [    1.369902] loop: module loaded
+[2026-12-24 19:19:35] [    1.374378] nuclei_spi f9c200000.spi: mapped; irq=17, cs=4
+[2026-12-24 19:19:35] [    1.386911] spi-nor spi0.0: w25q128 (16384 Kbytes)
+[2026-12-24 19:19:36] [    1.707055] ftl_cs: FTL header not found.
+[2026-12-24 19:19:36] [    1.774202] nuclei-xec f9c210000.xec eth0: using MII interface
+[2026-12-24 19:19:36] [    1.779752] Generic PHY f9c210000.xec-ffffffff:01: attached PHY driver (mii_bus:phy_addr=f9c210000.xec-ffffffff:01, irq=POLL)
+[2026-12-24 19:19:36] [    1.789105] nuclei-xec f9c210000.xec eth0: XEC mac at 0xf9c210000 irq 18
+[2026-12-24 19:19:36] [    1.817942] nuclei-xec f9cdc0000.xec eth1: using GMII interface
+[2026-12-24 19:19:36] [    1.822671] Generic PHY f9cdc0000.xec-ffffffff:00: attached PHY driver (mii_bus:phy_addr=f9cdc0000.xec-ffffffff:00, irq=POLL)
+[2026-12-24 19:19:36] [    1.832991] nuclei-xec f9cdc0000.xec eth1: XEC mac at 0xf9cdc0000 irq 19
+[2026-12-24 19:19:36] [    1.840803] i2c_dev: i2c /dev entries driver
+[2026-12-24 19:19:36] [    1.844510] nuclei-i2c f9c280000.i2c: using dma2chan14 (tx) and dma2chan15 (rx) for DMA transfers
+[2026-12-24 19:19:36] [    1.855523] at24 0-0050: 4096 byte 24c32 EEPROM, writable, 32 bytes/write
+[2026-12-24 19:19:36] [    1.860993] nuclei-i2c f9c280000.i2c: nuclei I2C adapter
+[2026-12-24 19:19:36] [    1.869341] nuclei-mmc f99f04000.mmc: Got CD GPIO
+[2026-12-24 19:19:36] [    1.909777] NET: Registered PF_INET6 protocol family
+[2026-12-24 19:19:36] [    1.919318] Segment Routing with IPv6
+[2026-12-24 19:19:36] [    1.921607] In-situ OAM (IOAM) with IPv6
+[2026-12-24 19:19:36] [    1.925296] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[2026-12-24 19:19:36] [    1.933398] NET: Registered PF_PACKET protocol family
+[2026-12-24 19:19:36] [    2.027773] clk: Not disabling unused clocks
+[2026-12-24 19:19:36] [    2.035599] Freeing unused kernel image (initmem) memory: 2132K
+[2026-12-24 19:19:36] [    2.040009] Run /init as init process
+[2026-12-24 19:19:36] [    2.251281] mmc0: host does not support reading read-only switch, assuming write-enable
+[2026-12-24 19:19:36] [    2.268343] mmc0: new high speed SDXC card at address aaaa
+[2026-12-24 19:19:36] [    2.276966] mmcblk0: mmc0:aaaa SN64G 59.5 GiB
+[2026-12-24 19:19:36] [    2.306456]  mmcblk0: p1
+[2026-12-24 19:19:36] Saving 256 bits of non-creditable seed for next boot
+[2026-12-24 19:19:36] Starting syslogd: OK
+[2026-12-24 19:19:36] Starting klogd: OK
+[2026-12-24 19:19:36] Running sysctl: OK
+[2026-12-24 19:19:37] Configure eth0!
+[2026-12-24 19:19:37] Configure eth1!
+[2026-12-24 19:19:37] udhcpc: started, v1.37.0
+[2026-12-24 19:19:37] udhcpc: started, v1.37.0
+[2026-12-24 19:19:37] Starting mdev... OK
+[2026-12-24 19:19:37] udhcpc: broadcasting discover
+[2026-12-24 19:19:37] udhcpc: broadcasting discover
+[2026-12-24 19:19:40] udhcpc: broadcasting discover
+[2026-12-24 19:19:41] udhcpc: broadcasting discover
+[2026-12-24 19:19:41] modprobe: can't change directory to '/lib/modules': No such file or directory
+[2026-12-24 19:19:41] Starting haveged: haveged: command socket is listening at fd 3
+[2026-12-24 19:19:41] OK
+[2026-12-24 19:19:41] Starting crond: OK
+[2026-12-24 19:19:36] 
+[2026-12-24 19:19:41] Welcome to Nuclei System Technology
+[2026-12-24 19:19:42] nucleisys login: [    7.837481] random: crng init done
+[2026-12-24 19:19:44] udhcpc: broadcasting discover
+[2026-12-24 19:19:44] udhcpc: broadcasting discover
+[2026-12-24 19:19:47] udhcpc: no lease, forking to background
+[2026-12-24 19:19:47] udhcpc: no lease, forking to background
+[2026-12-24 19:19:36] 
+[2026-12-24 19:20:06] Welcome to Nuclei System Technology
+[2026-12-24 19:20:09] nucleisys login: root
+[2026-12-24 19:20:09] Password: 
+[2026-12-24 19:20:12] # 
+[2026-12-24 19:20:13] # 
+[2026-12-24 19:20:13] # 
+
