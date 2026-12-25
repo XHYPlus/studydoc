@@ -397,7 +397,7 @@ OpenSBI跳转到UBOOT流程：
 ##3.1 找到启动 hart 的选择逻辑
 在刚通过_start进入fw_base.s后进行抢核
 1.调用fw_boot_hart,查看固件是否指定主核，返回-1则没有
-2.通过原子操作+1并写进内存抢核，旧值+1的为主核，旧值+1再+1的就抢核失败，等待主核完成。
+2.通过原子操作+1,把旧值写进内存抢核，返回旧值的为主核，旧值+1的就抢核失败，等待主核完成。
 
 多核在面对原子操作amo时，会穿行处理，同一时刻只有一个核能读-改-写
 ```asm
@@ -407,6 +407,8 @@ OpenSBI跳转到UBOOT流程：
 	amoadd.w a6, a7, (a6)
 	bnez	a6, _wait_relocate_copy_done
 ```
+
+**注意，在sbi_init.c的coldboot HART 的选择逻辑可能不等于此启动hart**
 ##3.2 理解 cold boot 与 warm boot 的区别。
 在sbi_init中进行  init_coldboot（）/init_warmboot
 cold boot冷启动：只有主核执行，初始化全局共享资源：清BSS，解析DTB,串口，中断等，还有打印banner,就是那个OPENSBI的logo！
