@@ -267,6 +267,7 @@ OpenSBI：上述协议的开源实现，运行在M模式。
 ##1.3 理解 OpenSBI 与 U-Boot 的职责区别
 OpenSBI分为两个阶段
 1.启动阶段：上电时的硬件初始化：串口，中断，PMP，在设备树里记录OpenSBI占用的内存，降级跳转
+		对于启动主核和从核的处理
 2.常驻阶段：运行时常驻在受保护的M模式内存，响应S模式发送的ecall（SBI调用）
 UBoot：
 运行在S模式，驱动丰富，把linux加载进内存并跳转之后就会被回收内存，一次性使用。
@@ -274,7 +275,7 @@ UBoot：
 ##1.4 理解 Linux 为什么需要 SBI 服务
 不同厂商的内核底层硬件实现方式不同，Linux作为通用的内核需要适配它们，为了避免对每个厂家的芯片都写一堆M模式固件，把Linux分层到S模式，调用统一的SBI接口实现底层功能。
 **通用OS和芯片私有底层解耦。**
-SBI处理的内容：核启停、关机重启、硬件差异兜等
+SBI处理的内容：核启停、关机重启、硬件差异等
 ##1.5 了解 OpenSBI 在 Linux 启动后是否仍然驻留
 对于此QEMU，OpenSBI在内存0x80000000的位置，运行期间驻留并提供SBI接口服务。
 通过软件-设备树-reserved memory告知linux内存管理避免覆盖此区域
@@ -287,7 +288,7 @@ OpenSBI源码位于sdk根目录。版本V1.3
 firmware--opensbi固件，公共汇编入口；
 include--头文件；
 lib--opensbi的核心库：启动主流程（sbi_init.c）、异常/中断分发（sbi_trap.c）等
-platform：厂商的平台实现
+platform：厂商自己的平台实现
 
 ##2.2 找到 fw_jump.elf
 位于/work/evalosc/opensbi/platforn/generic/firmaware
@@ -356,7 +357,7 @@ _start:
 	add	sp, s4, s5
 
 ```
-4.通过a1,传入设备树，并解析平台信息（核相关）
+4.通过a1,传入设备树，并解析平台信息（核相关信息）
 ```asm
 /* Override previous arg1 */
 	lla	a1, fw_fdt_bin
@@ -408,9 +409,9 @@ OpenSBI跳转到UBOOT流程：
 	bnez	a6, _wait_relocate_copy_done
 ```
 
-**注意，在sbi_init.c的coldboot HART 的选择逻辑可能不等于此启动hart**
+**注意，只限于fw_base.s阶段。在sbi_init.c的coldboot HART 的选择逻辑可能不等于此启动hart**
 ##3.2 理解 cold boot 与 warm boot 的区别。
-在sbi_init中进行  init_coldboot（）/init_warmboot
+在sbi_init中进行  init_coldboot/init_warmboot
 cold boot冷启动：只有主核执行，初始化全局共享资源：清BSS，解析DTB,串口，中断等，还有打印banner,就是那个OPENSBI的logo！
 warmboot热启动：从核，以及重新唤醒的核执行。只做本核的私有初始化：栈/CSR/中断/PMP
 会跳过全局初始化——所以重新唤醒的核也走这里。
@@ -448,7 +449,7 @@ warmboot热启动：从核，以及重新唤醒的核执行。只做本核的私
 
 ##3.5 找到 IPI 初始化的调用位置
 IPI：Inter-Processor Interrupt **核间中断**
-一般情况情况下，通过msip寄存器实现。 Core 0 往 Core 1 的 msip 寄存器写 1 → Core 1 就会立刻收到一个 M模式软件中断（Machine Software Interrupt），可以从wfi唤醒cpu。
+一般情况下，通过msip寄存器实现。 Core 0 往 Core 1 的 msip 寄存器写 1 → Core 1 就会立刻收到一个 M模式软件中断（Machine Software Interrupt），可以从wfi唤醒cpu。
 开启代码：
 csr_set(CSR_MIE, MIP_MSIP);
 调用位置：
