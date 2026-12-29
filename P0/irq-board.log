@@ -1,0 +1,37 @@
+ 21:          0          0  SiFive PLIC  63 Edge      p0-nacc
+NACC version=0x00010102 Linux IRQ=21 IRQ count=1 status=0x4
+INT8 conv 57x57x3 -> 28x28x8: mismatches=0/6272 CRC32=c6a1e5d0
+PASS
+rc=0
+ 21:          1          0  SiFive PLIC  63 Edge      p0-nacc
+
+ 21:        100          0  SiFive PLIC  63 Edge      p0-nacc
+[ 5891.842405] p0-nacc f99f02000.nacc: DMA 1 src=0x0000000002471000 dst=0x0000000002473000 status=0x4 first=6e 6b 5d 5a 7f 27 4c 71
+[ 5891.861951] p0-nacc f99f02000.nacc: DMA 2 src=0x0000000002473000 dst=0x0000000002471000 status=0x4 first=6e 6b 13 38 5d 5a 7f 71
+[ 5891.881145] p0-nacc f99f02000.nacc: DMA PASS: 2 x 256 bytes, inputs and guards intact
+[ 5891.901405] p0-nacc f99f02000.nacc: INT8 conv PASS status=0x4 mismatches=0/6272 CRC32=c6a1e5d0 guards=OK first=db 05 06 1b ba 07 08 f8
+PASS
+PASS
+NACC version=0x00010102 Linux IRQ=21 IRQ count=104 status=0x4
+INT8 conv 57x57x3 -> 28x28x8: mismatches=0/6272 CRC32=c6a1e5d0
+PASS
+NACC version=0x00010102 Linux IRQ=21 IRQ count=105 status=0x4
+INT8 conv 57x57x3 -> 28x28x8: mismatches=0/6272 CRC32=c6a1e5d0
+PASS
+rc=0
+ 21:        105          0  SiFive PLIC  63 Edge      p0-nacc
+
+removed
+irq_free
+[ 5908.684695] p0-nacc f99f02000.nacc: /dev/nacc0 registered IRQ=21
+[ 5908.689040] p0-nacc f99f02000.nacc: NACC_VERSION=0x00010102 (1.1.2), clk=16000000 Hz
+ 21:        105          0  SiFive PLIC  63 Edge      p0-nacc
+
+ 21:        206          0  SiFive PLIC  63 Edge      p0-nacc
+passed=100
+ 21:        306          0  SiFive PLIC  63 Edge      p0-nacc
+NACC version=0x00010102 Linux IRQ=21 IRQ count=202 status=0x4
+INT8 conv 57x57x3 -> 28x28x8: mismatches=0/6272 CRC32=c6a1e5d0
+PASS
+rc=0
+ 21:        307          0  SiFive PLIC  63 Edge      p0-nacc

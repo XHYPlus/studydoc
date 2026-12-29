@@ -1,0 +1,17 @@
+[ 5465.966000] p0-nacc f99f02000.nacc: NACC_VERSION=0x00010102 (1.1.2), clk=16000000 Hz
+[ 5474.296605] p0-nacc f99f02000.nacc: DMA 1 src=0x0000000001ec5000 dst=0x0000000001ec7000 status=0x4 ctrl=0x405 first=6e 6b 5d 5a 7f 27 4c 71
+[ 5474.316644] p0-nacc f99f02000.nacc: DMA 2 src=0x0000000001ec7000 dst=0x0000000001ec5000 status=0x4 ctrl=0x405 first=6e 6b 13 38 5d 5a 7f 71
+[ 5474.331841] p0-nacc f99f02000.nacc: DMA PASS: 2 x 256 bytes, inputs and guards intact
+[ 5484.051978] p0-nacc f99f02000.nacc: NACC_VERSION=0x00010102 (1.1.2), clk=16000000 Hz
+[ 5485.116620] p0-nacc f99f02000.nacc: DMA 1 src=0x0000000002935000 dst=0x0000000002937000 status=0x4 ctrl=0x405 first=6e 6b 5d 5a 7f 27 4c 71
+[ 5485.136957] p0-nacc f99f02000.nacc: DMA 2 src=0x0000000002937000 dst=0x0000000002935000 status=0x4 ctrl=0x405 first=6e 6b 13 38 5d 5a 7f 71
+[ 5485.152127] p0-nacc f99f02000.nacc: DMA PASS: 2 x 256 bytes, inputs and guards intact
+[ 5485.176632] p0-nacc f99f02000.nacc: DMA 1 src=0x0000000002935000 dst=0x0000000002937000 status=0x4 ctrl=0x405 first=6e 6b 5d 5a 7f 27 4c 71
+[ 5485.196987] p0-nacc f99f02000.nacc: DMA 2 src=0x0000000002937000 dst=0x0000000002935000 status=0x4 ctrl=0x405 first=6e 6b 13 38 5d 5a 7f 71
+[ 5485.212252] p0-nacc f99f02000.nacc: DMA PASS: 2 x 256 bytes, inputs and guards intact
+[ 5485.236666] p0-nacc f99f02000.nacc: DMA 1 src=0x0000000002935000 dst=0x0000000002937000 status=0x4 ctrl=0x405 first=6e 6b 5d 5a 7f 27 4c 71
+[ 5485.256695] p0-nacc f99f02000.nacc: DMA 2 src=0x0000000002937000 dst=0x0000000002935000 status=0x4 ctrl=0x405 first=6e 6b 13 38 5d 5a 7f 71
+[ 5485.271896] p0-nacc f99f02000.nacc: DMA PASS: 2 x 256 bytes, inputs and guards intact
+[ 5485.296657] p0-nacc f99f02000.nacc: DMA 1 src=0x0000000002935000 dst=0x0000000002937000 status=0x4 ctrl=0x405 first=6e 6b 5d 5a 7f 27 4c 71
+[ 5485.316752] p0-nacc f99f02000.nacc: DMA 2 src=0x0000000002937000 dst=0x0000000002935000 status=0x4 ctrl=0x405 first=6e 6b 13 38 5d 5a 7f 71
+[ 5485.331972] p0-nacc f99f02000.nacc: DMA PASS: 2 x 256 bytes, inputs and guards intact
